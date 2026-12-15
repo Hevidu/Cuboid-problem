@@ -10,3 +10,10 @@ import Cuboid
 #print axioms Cuboid.no_cuboid_face_240_252
 #print axioms Cuboid.no_cuboid_face_140_480
 #print axioms Cuboid.no_cuboid_face_85_132
+#print axioms Cuboid.FRT.not_fermat_right_triangle
+#print axioms Cuboid.pe_not_square_prim
+#print axioms Cuboid.pe_not_square
+#print axioms Cuboid.PerfectCuboid.onSphere
+#print axioms Cuboid.exists_primitive_of_nat
+#print axioms Cuboid.OnSphere.exists_cuboid
+#print axioms Cuboid.exists_primitive_iff_onSphere

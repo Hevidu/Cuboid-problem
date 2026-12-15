@@ -1,6 +1,7 @@
 module
 
 public import Cuboid.Basic
+public import Cuboid.RightTriangle
 
 /-!
 # Fixed-face curves `C_t ⊂ ℙ⁴` and their rank-0 elliptic quotients
@@ -17,7 +18,9 @@ Fix the face ratio `t = b/a`.  The remaining equations are the three quadrics in
   `E_{P,E} : Y² = X (X + P²)(X + E²)`, where `P` is a leg and `E` the diagonal of the fixed face.
   If the rational points of `E_{P,E}` have `X ∈ {0, -P², -E², PE, -PE}` (this is what
   `rank E(ℚ) = 0`, `E(ℚ)_tors ≅ ℤ/4 × ℤ/2` gives, cf. `scripts/03_elliptic_quotients.py`) and `PE`
-  is not a perfect square, then no perfect cuboid has such a face.
+  is not a rational square, then no perfect cuboid has such a face.  For a Pythagorean face the
+  non-square condition always holds (`pe_not_square`, via Fermat's right triangle theorem), so
+  `no_cuboid_face` needs only the Mordell–Weil hypothesis.
   The Mordell–Weil input is an explicit **hypothesis** (`hMW`), computed with PARI/GP, and is
   not proved in Lean.
 -/
@@ -129,7 +132,7 @@ theorem rat_sq_ne_nat {n m : ℕ} (hlo : m ^ 2 < n) (hhi : n < (m + 1) ^ 2) (w :
 diagonal) and `z² + (Ek)² = D²` (the space diagonal).  Then `X = (z/k)²`,
 `Y = (z/k)(F/k)(D/k)` is a rational point of `Y² = X(X+P²)(X+E²)` with `X > 0`.  Under the
 Mordell–Weil hypothesis `hMW` this is impossible when `PE` is not a square. -/
-theorem no_cuboid_of_MW (P E m : ℕ) (hlo : m ^ 2 < P * E) (hhi : P * E < (m + 1) ^ 2)
+theorem no_cuboid_of_MW (P E : ℕ) (hns : ∀ w : ℚ, w ^ 2 ≠ (P : ℚ) * E)
     (hMW : ∀ X Y : ℚ, Y ^ 2 = X * (X + (P : ℚ) ^ 2) * (X + (E : ℚ) ^ 2) →
       X = 0 ∨ X = -(P : ℚ) ^ 2 ∨ X = -(E : ℚ) ^ 2 ∨ X = (P : ℚ) * E ∨ X = -((P : ℚ) * E))
     {k z F D : ℚ} (hk : k ≠ 0) (hz : z ≠ 0) (hF : z ^ 2 + ((P : ℚ) * k) ^ 2 = F ^ 2)
@@ -147,16 +150,15 @@ theorem no_cuboid_of_MW (P E m : ℕ) (hlo : m ^ 2 < P * E) (hhi : P * E < (m + 
   · exact absurd h hwpos.ne'
   · nlinarith [sq_nonneg (P : ℚ)]
   · nlinarith [sq_nonneg (E : ℚ)]
-  · exact rat_sq_ne_nat hlo hhi w (by rw [h]; push_cast; ring)
+  · exact hns w h
   · have : (0 : ℚ) ≤ (P : ℚ) * E := by positivity
     linarith
 
 /-- **Face corollary.**  Let `P, Q, E` be a Pythagorean triple (`P² + Q² = E²`) such that
-the rational points of `Y² = X(X+P²)(X+E²)` have `X ∈ {0, -P², -E², ±PE}` and `PE` is not a
-square.  Then no perfect cuboid has an `(a,b)` face of shape `P : Q` (in either orientation).
+the rational points of `Y² = X(X+P²)(X+E²)` have `X ∈ {0, -P², -E², ±PE}`.  (`PE` is never a
+rational square, by `pe_not_square`.)  Then no perfect cuboid has an `(a,b)` face of shape `P : Q` (in either orientation).
 By the symmetry of the cuboid equations the same applies to the faces `(a,c)` and `(b,c)`. -/
-theorem no_cuboid_face (P Q E m : ℕ) (hP : 0 < P) (hPQE : P ^ 2 + Q ^ 2 = E ^ 2)
-    (hlo : m ^ 2 < P * E) (hhi : P * E < (m + 1) ^ 2)
+theorem no_cuboid_face (P Q E : ℕ) (hP : 0 < P) (hQ : 0 < Q) (hPQE : P ^ 2 + Q ^ 2 = E ^ 2)
     (hMW : ∀ X Y : ℚ, Y ^ 2 = X * (X + (P : ℚ) ^ 2) * (X + (E : ℚ) ^ 2) →
       X = 0 ∨ X = -(P : ℚ) ^ 2 ∨ X = -(E : ℚ) ^ 2 ∨ X = (P : ℚ) * E ∨ X = -((P : ℚ) * E))
     (C : PerfectCuboid) : Q * C.a ≠ P * C.b ∧ Q * C.b ≠ P * C.a := by
@@ -169,14 +171,16 @@ theorem no_cuboid_face (P Q E m : ℕ) (hP : 0 < P) (hPQE : P ^ 2 + Q ^ 2 = E ^ 
   constructor
   · intro h
     have h' : (Q : ℚ) * C.a = P * C.b := by exact_mod_cast h
-    refine no_cuboid_of_MW P E m hlo hhi hMW (k := (C.a : ℚ) / P) (z := C.c) (F := C.f)
+    refine no_cuboid_of_MW P E (pe_not_square hP hQ hPQE) hMW (k := (C.a : ℚ) / P) (z := C.c)
+      (F := C.f)
       (D := C.d) (div_ne_zero ha hP') hc ?_ ?_
     · field_simp; linear_combination hf
     · field_simp
       linear_combination (P : ℚ) ^ 2 * hd + (C.a : ℚ) ^ 2 * hE + ((Q : ℚ) * C.a + P * C.b) * h'
   · intro h
     have h' : (Q : ℚ) * C.b = P * C.a := by exact_mod_cast h
-    refine no_cuboid_of_MW P E m hlo hhi hMW (k := (C.b : ℚ) / P) (z := C.c) (F := C.g)
+    refine no_cuboid_of_MW P E (pe_not_square hP hQ hPQE) hMW (k := (C.b : ℚ) / P) (z := C.c)
+      (F := C.g)
       (D := C.d) (div_ne_zero hb hP') hc ?_ ?_
     · field_simp; linear_combination hg
     · field_simp
@@ -190,25 +194,25 @@ def MWHyp (P E : ℚ) : Prop :=
 /-- Face `44 : 117` (diagonal `125`); curve conductor 2145. -/
 theorem no_cuboid_face_44_117 (hMW : MWHyp 44 125) (C : PerfectCuboid) :
     117 * C.a ≠ 44 * C.b ∧ 117 * C.b ≠ 44 * C.a :=
-  no_cuboid_face 44 117 125 74 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  no_cuboid_face 44 117 125 (by norm_num) (by norm_num) (by norm_num)
     (by push_cast; exact hMW) C
 
 /-- Face `240 : 252` (diagonal `348`), using the leg `252`; curve conductor 48720. -/
 theorem no_cuboid_face_240_252 (hMW : MWHyp 252 348) (C : PerfectCuboid) :
     240 * C.a ≠ 252 * C.b ∧ 240 * C.b ≠ 252 * C.a :=
-  no_cuboid_face 252 240 348 296 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  no_cuboid_face 252 240 348 (by norm_num) (by norm_num) (by norm_num)
     (by push_cast; exact hMW) C
 
 /-- Face `140 : 480` (diagonal `500`), using the leg `140`; curve conductor 1680. -/
 theorem no_cuboid_face_140_480 (hMW : MWHyp 140 500) (C : PerfectCuboid) :
     480 * C.a ≠ 140 * C.b ∧ 480 * C.b ≠ 140 * C.a :=
-  no_cuboid_face 140 480 500 264 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  no_cuboid_face 140 480 500 (by norm_num) (by norm_num) (by norm_num)
     (by push_cast; exact hMW) C
 
 /-- Face `85 : 132` (diagonal `157`), using the leg `132`; curve conductor 440385. -/
 theorem no_cuboid_face_85_132 (hMW : MWHyp 132 157) (C : PerfectCuboid) :
     85 * C.a ≠ 132 * C.b ∧ 85 * C.b ≠ 132 * C.a :=
-  no_cuboid_face 132 85 157 143 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  no_cuboid_face 132 85 157 (by norm_num) (by norm_num) (by norm_num)
     (by push_cast; exact hMW) C
 
 end Quotients

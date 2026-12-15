@@ -126,6 +126,147 @@ theorem PerfectCuboid.not_on_surviving_families (C : PerfectCuboid) :
     surviving_families_no_rational_points C.onS ha hb hc
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
 
+section Sphere
+
+/-! ### Target 1: primitive perfect cuboids ↔ rational sphere points
+
+A perfect cuboid `(a, b, c; d)` gives the point `(x, y, z) = (a/d, b/d, c/d)` of the unit sphere with
+`1 - x² = (g/d)²`, `1 - y² = (f/d)²`, `1 - z² = (e/d)²`.  Conversely every such rational point
+comes from a unique primitive cuboid. -/
+
+/-- A cuboid is primitive if `gcd(a, b, c) = 1`. -/
+def PerfectCuboid.Primitive (C : PerfectCuboid) : Prop := Nat.gcd (Nat.gcd C.a C.b) C.c = 1
+
+/-- Positive rational points of the unit sphere with `1 - x², 1 - y², 1 - z²` all squares. -/
+def OnSphere (x y z : ℚ) : Prop :=
+  0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧
+    IsSquare (1 - x ^ 2) ∧ IsSquare (1 - y ^ 2) ∧ IsSquare (1 - z ^ 2)
+
+theorem PerfectCuboid.d_pos (C : PerfectCuboid) : 0 < C.d := by
+  have h := C.habc
+  have ha := C.a_pos
+  rcases Nat.eq_zero_or_pos C.d with h0 | h0
+  · rw [h0] at h; simp at h; omega
+  · exact h0
+
+/-- **Cuboid ⇒ sphere point.** -/
+theorem PerfectCuboid.onSphere (C : PerfectCuboid) :
+    OnSphere ((C.a : ℚ) / C.d) ((C.b : ℚ) / C.d) ((C.c : ℚ) / C.d) := by
+  obtain ⟨he, hf, hg, hd⟩ := C.onS
+  have hd0 : (0 : ℚ) < C.d := by exact_mod_cast C.d_pos
+  have ha : (0 : ℚ) < C.a := by exact_mod_cast C.a_pos
+  have hb : (0 : ℚ) < C.b := by exact_mod_cast C.b_pos
+  have hc : (0 : ℚ) < C.c := by exact_mod_cast C.c_pos
+  refine ⟨by positivity, by positivity, by positivity, ?_, ⟨(C.g : ℚ) / C.d, ?_⟩,
+    ⟨(C.f : ℚ) / C.d, ?_⟩, ⟨(C.e : ℚ) / C.d, ?_⟩⟩
+  · field_simp; linear_combination hd
+  · field_simp; linear_combination hg - hd
+  · field_simp; linear_combination hf - hd
+  · field_simp; linear_combination he - hd
+
+/-- Dividing a (not necessarily primitive) integer cuboid by `gcd(a, b, c)`. -/
+theorem exists_primitive_of_nat {a b c d e f g : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hab : a ^ 2 + b ^ 2 = e ^ 2) (hac : a ^ 2 + c ^ 2 = f ^ 2) (hbc : b ^ 2 + c ^ 2 = g ^ 2)
+    (habc : a ^ 2 + b ^ 2 + c ^ 2 = d ^ 2) :
+    ∃ C : PerfectCuboid, C.Primitive ∧ ∃ G : ℕ, 0 < G ∧
+      a = G * C.a ∧ b = G * C.b ∧ c = G * C.c ∧ d = G * C.d := by
+  set G := Nat.gcd (Nat.gcd a b) c with hG
+  have hG0 : 0 < G := Nat.gcd_pos_of_pos_right _ hc
+  obtain ⟨a', ha'⟩ : G ∣ a := (Nat.gcd_dvd_left _ _).trans (Nat.gcd_dvd_left _ _)
+  obtain ⟨b', hb'⟩ : G ∣ b := (Nat.gcd_dvd_left _ _).trans (Nat.gcd_dvd_right _ _)
+  obtain ⟨c', hc'⟩ : G ∣ c := Nat.gcd_dvd_right _ _
+  have dvd2 : ∀ {u n : ℕ}, u ^ 2 = G ^ 2 * n → G ∣ u := fun {u n} h => by
+    rw [← Nat.pow_dvd_pow_iff two_ne_zero, h]; exact Dvd.intro n rfl
+  obtain ⟨e', he'⟩ := dvd2 (u := e) (n := a' ^ 2 + b' ^ 2) (by rw [← hab, ha', hb']; ring)
+  obtain ⟨f', hf'⟩ := dvd2 (u := f) (n := a' ^ 2 + c' ^ 2) (by rw [← hac, ha', hc']; ring)
+  obtain ⟨g', hg'⟩ := dvd2 (u := g) (n := b' ^ 2 + c' ^ 2) (by rw [← hbc, hb', hc']; ring)
+  obtain ⟨d', hd'⟩ := dvd2 (u := d) (n := a' ^ 2 + b' ^ 2 + c' ^ 2)
+    (by rw [← habc, ha', hb', hc']; ring)
+  have hG2 : 0 < G ^ 2 := by positivity
+  have cancel : ∀ {u v : ℕ}, G ^ 2 * u = G ^ 2 * v → u = v :=
+    fun h => Nat.eq_of_mul_eq_mul_left hG2 h
+  have pos : ∀ {u v : ℕ}, 0 < u → u = G * v → 0 < v := fun {u v} hu huv => by
+    rcases Nat.eq_zero_or_pos v with h0 | h0
+    · rw [h0] at huv; omega
+    · exact h0
+  refine ⟨⟨a', b', c', d', e', f', g', pos ha ha', pos hb hb', pos hc hc',
+    cancel (by rw [ha', hb', he'] at hab; linear_combination hab),
+    cancel (by rw [ha', hc', hf'] at hac; linear_combination hac),
+    cancel (by rw [hb', hc', hg'] at hbc; linear_combination hbc),
+    cancel (by rw [ha', hb', hc', hd'] at habc; linear_combination habc)⟩, ?_,
+    G, hG0, ha', hb', hc', hd'⟩
+  show Nat.gcd (Nat.gcd a' b') c' = 1
+  have h1 : G = G * Nat.gcd (Nat.gcd a' b') c' := by
+    conv_lhs => rw [hG, ha', hb', hc', Nat.gcd_mul_left, Nat.gcd_mul_left]
+  have h2 : G * Nat.gcd (Nat.gcd a' b') c' = G * 1 := by rw [← h1, mul_one]
+  exact Nat.eq_of_mul_eq_mul_left hG0 h2
+
+/-- A rational number whose square is a natural number `n` gives a natural square root. -/
+theorem nat_sq_of_rat_sq {n : ℕ} {s : ℚ} (h : (n : ℚ) = s * s) : ∃ m : ℕ, n = m ^ 2 := by
+  obtain ⟨m, hm⟩ := Rat.isSquare_natCast_iff.mp ⟨s, h⟩
+  exact ⟨m, by rw [hm, sq]⟩
+
+/-- **Sphere point ⇒ primitive cuboid** (the remaining direction of Target 1). -/
+theorem OnSphere.exists_cuboid {x y z : ℚ} (h : OnSphere x y z) :
+    ∃ C : PerfectCuboid, C.Primitive ∧
+      x = (C.a : ℚ) / C.d ∧ y = (C.b : ℚ) / C.d ∧ z = (C.c : ℚ) / C.d := by
+  obtain ⟨hx, hy, hz, hsum, ⟨sx, hsx⟩, ⟨sy, hsy⟩, ⟨sz, hsz⟩⟩ := h
+  obtain ⟨nx, hnx⟩ := Int.eq_ofNat_of_zero_le (Rat.num_nonneg.mpr hx.le)
+  obtain ⟨ny, hny⟩ := Int.eq_ofNat_of_zero_le (Rat.num_nonneg.mpr hy.le)
+  obtain ⟨nz, hnz⟩ := Int.eq_ofNat_of_zero_le (Rat.num_nonneg.mpr hz.le)
+  have pos : ∀ {q : ℚ} {n : ℕ}, 0 < q → q.num = n → 0 < n := fun {q n} hq hn => by
+    have := Rat.num_pos.mpr hq; rw [hn] at this; exact_mod_cast this
+  set N : ℕ := x.den * y.den * z.den with hN
+  set a0 : ℕ := nx * y.den * z.den
+  set b0 : ℕ := x.den * ny * z.den
+  set c0 : ℕ := x.den * y.den * nz
+  have hN0 : (N : ℚ) ≠ 0 := by positivity
+  have hxa : (a0 : ℚ) = x * N := by
+    have h' : x * x.den = (nx : ℚ) := by
+      have := Rat.mul_den_eq_num x; rw [hnx] at this; exact_mod_cast this
+    simp only [a0, hN]; push_cast; rw [← h']; ring
+  have hyb : (b0 : ℚ) = y * N := by
+    have h' : y * y.den = (ny : ℚ) := by
+      have := Rat.mul_den_eq_num y; rw [hny] at this; exact_mod_cast this
+    simp only [b0, hN]; push_cast; rw [← h']; ring
+  have hzc : (c0 : ℚ) = z * N := by
+    have h' : z * z.den = (nz : ℚ) := by
+      have := Rat.mul_den_eq_num z; rw [hnz] at this; exact_mod_cast this
+    simp only [c0, hN]; push_cast; rw [← h']; ring
+  obtain ⟨e0, he0⟩ := nat_sq_of_rat_sq (n := a0 ^ 2 + b0 ^ 2) (s := sz * N)
+    (by push_cast; rw [hxa, hyb]; linear_combination (N : ℚ) ^ 2 * hsz + (N : ℚ) ^ 2 * hsum)
+  obtain ⟨f0, hf0⟩ := nat_sq_of_rat_sq (n := a0 ^ 2 + c0 ^ 2) (s := sy * N)
+    (by push_cast; rw [hxa, hzc]; linear_combination (N : ℚ) ^ 2 * hsy + (N : ℚ) ^ 2 * hsum)
+  obtain ⟨g0, hg0⟩ := nat_sq_of_rat_sq (n := b0 ^ 2 + c0 ^ 2) (s := sx * N)
+    (by push_cast; rw [hyb, hzc]; linear_combination (N : ℚ) ^ 2 * hsx + (N : ℚ) ^ 2 * hsum)
+  have hd0 : a0 ^ 2 + b0 ^ 2 + c0 ^ 2 = N ^ 2 := by
+    have : ((a0 ^ 2 + b0 ^ 2 + c0 ^ 2 : ℕ) : ℚ) = ((N ^ 2 : ℕ) : ℚ) := by
+      push_cast; rw [hxa, hyb, hzc]; linear_combination (N : ℚ) ^ 2 * hsum
+    exact_mod_cast this
+  obtain ⟨C, hC, G, hG, ha, hb, hc, hd⟩ := exists_primitive_of_nat
+    (Nat.mul_pos (Nat.mul_pos (pos hx hnx) y.den_pos) z.den_pos)
+    (Nat.mul_pos (Nat.mul_pos x.den_pos (pos hy hny)) z.den_pos)
+    (Nat.mul_pos (Nat.mul_pos x.den_pos y.den_pos) (pos hz hnz))
+    he0 hf0 hg0 hd0
+  have hG' : (G : ℚ) ≠ 0 := by exact_mod_cast hG.ne'
+  have hCd : (C.d : ℚ) ≠ 0 := by exact_mod_cast C.d_pos.ne'
+  have hNd : (N : ℚ) = G * C.d := by exact_mod_cast hd
+  have key : ∀ {q : ℚ} {u v : ℕ}, (u : ℚ) = q * N → u = G * v → q = v / C.d :=
+    fun {q u v} hu huv => by
+      have h1 : (u : ℚ) = G * v := by exact_mod_cast huv
+      rw [eq_div_iff hCd]
+      apply mul_left_cancel₀ hG'
+      linear_combination h1 - hu - q * hNd
+  exact ⟨C, hC, key hxa ha, key hyb hb, key hzc hc⟩
+
+/-- **Target 1.** A primitive perfect cuboid exists iff `OnSphere` has a rational point. -/
+theorem exists_primitive_iff_onSphere :
+    (∃ C : PerfectCuboid, C.Primitive) ↔ ∃ x y z : ℚ, OnSphere x y z :=
+  ⟨fun ⟨C, _⟩ => ⟨_, _, _, C.onSphere⟩,
+    fun ⟨_, _, _, h⟩ => let ⟨C, hC, _⟩ := h.exists_cuboid; ⟨C, hC⟩⟩
+
+end Sphere
+
 end Cuboid
 
 end
