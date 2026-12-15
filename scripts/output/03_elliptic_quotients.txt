@@ -1,0 +1,37 @@
+map C_t -> E_cfg: Y^2 - RHS == 0 : True
+map C_t -> E_cfd: Y^2 - RHS == 0 : True
+map C_t -> E_cgd: Y^2 - RHS == 0 : True
+map C_t -> E_fgd: Y^2 - RHS == 0 : True
+map C_t -> E_all: Y^2 - RHS == 0 : True
+MWHyp 44 125: ellrank bounds [0,0], analytic rank 0, torsion [4, 2], torsion X-set == Lean list: True
+MWHyp 252 348: ellrank bounds [0,0], analytic rank 0, torsion [4, 2], torsion X-set == Lean list: True
+MWHyp 140 500: ellrank bounds [0,0], analytic rank 0, torsion [4, 2], torsion X-set == Lean list: True
+MWHyp 132 157: ellrank bounds [0,0], analytic rank 0, torsion [4, 2], torsion X-set == Lean list: True
+
+=== face (a,b) = (44,117), e = 125, t = 117/44 ===
+E_cfg: conductor 5042037, j = 4462372448429291641286497/378975958395375790449, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-13068', '300564']]
+E_cfd: conductor 2145, j = 10308809044982316013479361/669814029336181640625, ellrank bounds [0,0], analytic rank 0, torsion [4, 2]  -> RANK 0 (2-descent); 8 torsion points, affine X-coords ['-15625', '-1936', '-5500', '0', '5500']; none gives a cuboid: True
+E_cgd: conductor 34320, j = 10308809044982316013479361/669814029336181640625, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-15600', '27300']]
+E_fgd: conductor 80672592, j = 4462372448429291641286497/378975958395375790449, ellrank bounds [2,2], analytic rank 2, torsion [2, 2]  -> rank >= 2; generators found: [['-14977', '104328'], ['-13703', '17794']]
+E_all: conductor 50420370, j = 40800773854096913206774945871010993719446735468321/64983913910873034910846357674893062500000000, ellrank bounds [1,1], analytic rank 1, torsion [8, 2]  -> rank >= 1; generators found: [['-161440765200/5329', '2171792163340800/389017']]
+
+=== face (a,b) = (240,252), e = 348, t = 21/20 ===
+E_cfg: conductor 4305, j = 5647454716105441/204326600625, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-58320', '466560']]
+E_cfd: conductor 3045, j = 149620653479787841/85970447600625, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-103680', '9123840']]
+E_cgd: conductor 48720, j = 149620653479787841/85970447600625, ellrank bounds [0,0], analytic rank 0, torsion [4, 2]  -> RANK 0 (2-descent); 8 torsion points, affine X-coords ['-121104', '-63504', '-87696', '0', '87696']; none gives a cuboid: True
+E_fgd: conductor 68880, j = 5647454716105441/204326600625, ellrank bounds [2,2], analytic rank 2, torsion [2, 2]  -> rank >= 2; generators found: [['-110736', '5101056'], ['-4464', '19128960']]
+E_all: conductor 249690, j = 33716734605576776462761920782881/4496908623986020832100000000, ellrank bounds [1,1], analytic rank 1, torsion [8, 2]  -> rank >= 1; generators found: [['-3691482439680/529', '30388283443445760/12167']]
+
+=== face (a,b) = (140,480), e = 500, t = 24/7 ===
+E_cfg: conductor 22134, j = 28639415351758177/864208218384, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-210000', '28560000']]
+E_cfd: conductor 1680, j = 47595748626367201/1215506250000, ellrank bounds [0,0], analytic rank 0, torsion [4, 2]  -> RANK 0 (2-descent); 8 torsion points, affine X-coords ['-19600', '-250000', '-70000', '0', '70000']; none gives a cuboid: True
+E_cgd: conductor 210, j = 47595748626367201/1215506250000, ellrank bounds [0,0], analytic rank 0, torsion [4, 2]  -> RANK 0 (2-descent); 8 torsion points, affine X-coords ['-230400', '-240000', '-250000', '0', '240000']; none gives a cuboid: True
+E_fgd: conductor 177072, j = 28639415351758177/864208218384, ellrank bounds [2,2], analytic rank 2, torsion [2, 2]  -> rank >= 2; generators found: [['-242800', '4464000'], ['-238336', '4499712']]
+E_all: conductor 110670, j = 1305195379419707692723460338574401/268915325631261926400000000, ellrank bounds [0,0], analytic rank 0, torsion [8, 2]  -> RANK 0 (2-descent); 16 torsion points, affine X-coords ['-28224000000', '-4032000000', '-4515840000', '-4900000000', '-5376000000', '-57600000000', '-9031680000', '0', '37632000000']; none gives a cuboid: True
+
+=== face (a,b) = (85,132), e = 157, t = 132/85 ===
+E_cfg: conductor 28608195, j = 12152405597954378081724001/6439418425591869650625, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['-17340', '121380']]
+E_cfd: conductor 7046160, j = 111760626751949133290174401/37612315638619230650625, ellrank bounds [1,1], analytic rank 1, torsion [4, 2]  -> rank >= 1; generators found: [['1037153/64', '2016565551/512']]
+E_cgd: conductor 440385, j = 111760626751949133290174401/37612315638619230650625, ellrank bounds [0,0], analytic rank 0, torsion [4, 2]  -> RANK 0 (2-descent); 8 torsion points, affine X-coords ['-17424', '-20724', '-24649', '0', '20724']; none gives a cuboid: True
+E_fgd: conductor 457731120, j = 12152405597954378081724001/6439418425591869650625, ellrank bounds [1,1], analytic rank 1, torsion [2, 2]  -> rank >= 1; generators found: [['-22849', '390600']]
+E_all: conductor 8982973230, j = 493927212754319855641130695688477755622123294138401/62003568218240487302959654545463477808100000000, ellrank bounds [1,1], analytic rank 1, torsion [8, 2]  -> rank >= 1; generators found: [['-1443767725675/3364', '29605620848655225/195112']]
