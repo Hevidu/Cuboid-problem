@@ -366,3 +366,77 @@ pure identities use only `propext`, `Quot.sound`).
 2. Do the same for `Q_D` (conductor 80, `E(ℚ) ≅ (ℤ/2)²`) to make the dual family unconditional.
 3. Prove the local root-number laws (L1)/(L2') by hand at odd `ℓ` (Tate's algorithm) and at 2.
 4. Close the 3:4:5 descent loop (Session 3 next step 1).
+
+---
+
+## Session 5 (2026-12-15): rigorous root-number laws; Picard lattice and Brauer group of S̃
+
+### Target 1. Proof of (L1) and (L2') (`09_rootno_proof.py`, `docs/root_number_laws.md`)
+* `[PROVED (pen-and-paper, every algebraic step script-verified; not Lean)]` Both laws hold for every
+  primitive face. 21/21 checks pass. Mathlib has no root numbers, so this cannot be formalized now.
+  The proof quotes two standard facts:
+  - (R1) `w = −1` at ∞ and for split multiplicative reduction; `w = +1` for non-split multiplicative
+    reduction and for good reduction.
+  - (R2) (Rohrlich) `w(E⊗ψ) = ψ(−1)` when `E` is semistable at `p` and `ψ` is a ramified quadratic
+    character.
+* Odd `ℓ`. `A`, `B`, `E` and `B²−A²` are pairwise coprime away from 2, so at a bad odd `ℓ` exactly two
+  roots collide. The reduction is therefore multiplicative, and `w_ℓ = −((r₀−s)/ℓ)`. The table of
+  `r₀−s` values is in the doc. Checked against PARI on 16 475 (curve, ℓ) cases with 0 mismatches.
+* `ℓ = 2`, with `v = v₂(B)`.
+  - The Frey substitution `x = 4X`, `y = 8Y+4X` (symbolically verified) puts **cfg** `(a,b) = (−A², B²)`,
+    **cBd** `(−E², B²)` and **all** (after `x ↦ x − B²E²`) `(E²(B²−A²), −B⁴)` in semistable form at 2:
+    - cfg and cBd: good reduction for `v = 2`; split `I_{4v−8}` for `v ≥ 3`. The split condition is
+      `a₂` even, which holds because `A² ≡ E² ≡ 1 (16)`.
+    - all: split `I_{8v−8}` for every `v`.
+  - `cAd ≅ cBd ⊗ χ₋₄` and `fgd ≅ cfg ⊗ χ₋₄` (explicit translations verified). (R2) then gives `w₂ = −1`;
+    the reduction is `I*_{4v−8}` with `f₂ = 4`.
+  - Tate's algorithm (`elllocalred`) agrees on 654 representatives, covering all classes `(m,n)` mod 16
+    and `v = 2..9`.
+  - So `w₂(cAd)w₂(cBd)w₂(all) = −(2/A)` and `w₂(cfg)w₂(fgd) = (2/A)`. This proves (L1) and (L2').
+* Correction to Session 4: the PARI Kodaira code `n+4` means `I_n`. The 2-adic types are
+  `I_{4(v−2)}`, `I*_{4(v−2)}` and `I_{8(v−1)}`, not the codes misread earlier.
+* Parity forcing. **No** congruence class of `(m,n)` mod 16 or mod 32 (among those with ≥ 3 faces with
+  `E ≤ 3000`) has a constant 5-tuple of root numbers (0 classes). The odd-prime factors depend on the
+  factorizations of `A`, `B`, `E` and `B²−A²`. Dead end: root numbers alone give no congruence family
+  on which all five quotients have even analytic rank.
+
+### Target 2. Picard lattice and algebraic Brauer group (`10_brauer_picard.py`, `notes/brauer_picard.md`)
+All `[COMPUTED (sympy/PARI, exact)]`, ALL PASS, about 15 min runtime.
+* **Singularities.** S is **not smooth**, contrary to CLAUDE.md: it has exactly 48 A1 points, found by an
+  exact Jacobian case split.
+  - 24 lie over the coordinate points of ℙ²(a:b:c).
+  - 24 lie over (1:±i:0), (1:0:±i), (0:1:±i).
+  - All 48 lie over abc = 0.
+* **Generators.** 140 classes on S̃: 24 + 8 conics, 12 + 24 + 24 smooth genus-1 quartics, and 48 E_x. Each
+  curve is S ∩ (linear space); its smoothness, degree and genus were verified.
+* **Intersection matrix.**
+  - Self-intersections: C̃² = −4 (adjunction) and E² = −2. E·C̃ was checked exactly.
+  - C̃·D̃ was counted on S(𝔽_p) with tangent-space transversality, at p = 1009 and 2521 (identical results).
+  - Validated by 19 completely split hyperplane sections: π*H·X = deg X for all generators, and H² = 16.
+* **Λ = Pic(S̃_ℚ̄).**
+  - Rank 64, signature (1,63), **discriminant −2²⁸**, discriminant group (ℤ/8)⁴(ℤ/4)⁶(ℤ/2)⁴.
+  - The rank and discriminant match Stoll–Testa. That the 140 classes generate Pic is taken from them, not
+    re-proved.
+  - Invariant ranks: Λ^σ = 49, Λ^τ = 60, Λ^στ = 47, **Pic(S̃_ℚ) = Λ^G = 46**.
+* **Br₁(S̃)/Br₀ = H¹(G, Λ) = 0.** The same holds over ℚ(√2), ℚ(i) and ℚ(√−2). There is no algebraic
+  Brauer–Manin obstruction. Dead end; only Br(S̃)/Br₁ remains (not computed).
+* **U = S̃ ∖ {abc = 0}.** D_triv = 24 conics + 48 E_x.
+  - Rank of ⟨D⟩ = 58, so the units have rank **14**.
+  - **Pic(Ū) ≅ ℤ⁶ ⊕ (ℤ/2)²**.
+  - **H¹(G, Pic Ū) ≅ (ℤ/2)⁹**; over the quadratic subfields (ℤ/2)⁴ for ⟨σ⟩ and (ℤ/2)⁶ for ⟨τ⟩ and ⟨στ⟩.
+  - dim H¹_ét(Ū, μ₂) = 14 (units) + 2 (Pic[2]) = 16.
+* **Even sets of nodes.** Cl(S̄) = Λ/⟨E_x⟩ ≅ ℤ¹⁶ ⊕ **(ℤ/2)¹⁰**, and H¹(G, Cl S̄) ≅ (ℤ/2)¹⁷.
+  - So S has a (ℤ/2)¹⁰ family of quasi-étale double covers.
+  - Each nonzero class of Pic(Ū)[2] is represented by a set of 16 nodes. The other 8 dimensions become
+    unit Kummer covers on U.
+* **Obstruction question.** Br₁(S̃) is trivial, so every nonconstant class in Br₁(U) is ramified along D. This
+  includes the (ℤ/2)⁹ classes and the algebras (unit, constant). By Harari's formal lemma such classes cannot
+  empty U(𝔸)^B, and torsor descent on U reduces to Br₁(U) (Harari–Skorobogatov). **Dead end as an
+  obstruction.** The covers still serve as descent maps for searches.
+
+### Next steps
+1. Write explicit equations for the quasi-étale double covers of S attached to the even 16-node sets.
+   Find their elliptic or genus-2 fibrations and test them for rank-0 fibres over the face parameter t.
+2. Transcendental Brauer group of S̃: H² of the transcendental lattice, of rank b₂ − 64. This needs b₂(S̃),
+   which in turn needs the Hodge numbers of the complete intersection.
+3. The carried-over Lean targets: `QuarticS` by Fermat descent, `Q_D`, and the 3:4:5 descent loop.
