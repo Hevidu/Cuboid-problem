@@ -22,6 +22,13 @@ Do **not** summarize known literature or repeat standard obstructions (local/con
 - **Two-stage workflow:** Use Python/SymPy (`scripts/`) for fast symbolic exploration and counterexample hunting, then translate every surviving algebraic identity or structural lemma into Lean 4 (`lean/`).
 
 ---
+## Mandatory Lean 4 Policy (No "Not in Mathlib" Excuses)
+Every research session MUST produce verified Lean 4 code in `lean/Cuboid/` (0 `sorry`, 0 `admit`, 0 custom `axiom`, passing `lake build` and `scripts/check_axioms.lean`).
+
+- Do NOT skip Lean just because a high-level theory (e.g., Mordell-Weil, Tate's algorithm, Rohrlich root numbers, étale cohomology) is missing from Mathlib.
+- When elementary mathematics suffices (e.g., Fermat descent, congruence obstructions, explicit polynomial/Weierstrass substitutions, Jacobian rank/singularity proofs, finite matrix certificates), prove it from scratch in Lean 4 (like `RightTriangle.lean`).
+- When a result genuinely depends on a deep theorem absent from Mathlib, formalize the **minimal abstract specification** of that theorem as an explicit `Prop` hypothesis (like `MWHyp` in `FixedFace.lean`), and formally prove 100% of the algebraic reductions, twist isomorphisms, case splits, and parity laws in Lean 4 on top of it.
+- Python/SymPy/PARI scripts are for discovery and generating explicit witnesses (substitutions, factorizations, integer matrices, descent maps) that are then independently certified in Lean 4.
 
 ## Repository Structure
 - `CLAUDE.md` — This instruction file.
