@@ -1,0 +1,47 @@
+primitive faces with E <= 250: 39
+            face |      cfg      cfd      cgd      fgd      all | killed by
+       (3, 4, 5) |    0(2d)    0(2d)    0(2d)    1(pt)    0(2d) | cfg,cfd,cgd,all
+     (5, 12, 13) |    0(2d)    0(2d)    0(2d)    1(pt)    0(2d) | cfg,cfd,cgd,all
+     (8, 15, 17) |    0(2d)    0(2d)    1(pt)    1(pt)    1(pt) | cfg,cfd
+     (7, 24, 25) |    1(pt)    0(2d)    0(2d)    2(pt)    0(2d) | cfd,cgd,all
+    (20, 21, 29) |    1(pt)    1(pt)    0(2d)    2(pt)    1(pt) | cgd
+    (12, 35, 37) |    0(2d)    0(2d)    1(pt)    1(pt)    0(2d) | cfg,cfd,all
+     (9, 40, 41) |    0(2d)    1(pt)    0(2d)    1(pt)    1(pt) | cfg,cgd
+    (28, 45, 53) |    0(2d)    0(2d)    1(pt)    1(pt)    0(2d) | cfg,cfd,all
+    (11, 60, 61) |    2(pt)    1(pt)    0(2d)    1(pt)    0(2d) | cgd,all
+    (16, 63, 65) |    0(2d)    0(2d)    0(2d)    2(pt)    0(2d) | cfg,cfd,cgd,all
+    (33, 56, 65) |    0(2d)    0(2d)    1(pt)    2(pt)    0(2d) | cfg,cfd,all
+    (48, 55, 73) |    1(pt)    1(pt)    1(pt)    1(pt)    0(2d) | all
+    (13, 84, 85) |    1(pt)    1(pt)    0(2d)    1(pt)    0(2d) | cgd,all
+    (36, 77, 85) |    0(2d)    0(2d)    0(2d)    2(pt)    1(pt) | cfg,cfd,cgd
+    (39, 80, 89) |    1(pt)    0(2d)    1(pt)    1(pt)    2(pt) | cfd
+    (65, 72, 97) |    0(2d)    1(pt)    0(2d)    2(pt)    1(pt) | cfg,cgd
+   (20, 99, 101) |    1(pt)    1(pt)    0(2d)    2(pt)    1(pt) | cgd
+   (60, 91, 109) |    1(pt)    1(pt)    0(2d)    2(pt)    1(pt) | cgd
+  (15, 112, 113) |    0(2d)    1(pt)    1(pt)    1(pt)    1(pt) | cfg
+  (44, 117, 125) |    1(pt)    0(2d)    1(pt)    2(pt)    1(pt) | cfd
+  (88, 105, 137) |    0(2d)    1(pt)    2(pt)    1(pt)    1(pt) | cfg
+  (17, 144, 145) |    2(pt)    1(pt)    0(2d)    2(pt)    2(pt) | cgd
+  (24, 143, 145) |    0(2d)    0(2d)    0(2d)    2(pt)    0(2d) | cfg,cfd,cgd,all
+  (51, 140, 149) |    0(2d)    0(2d)    1(pt)    2(pt)    0(2d) | cfg,cfd,all
+  (85, 132, 157) |    1(pt)    1(pt)    0(2d)    1(pt)    1(pt) | cgd
+ (119, 120, 169) |    0(2d)    0(2d)    0(2d)    1(pt)    1(pt) | cfg,cfd,cgd
+  (52, 165, 173) |    2(pt)    0(2d)    1(pt)    1(pt)    0(2d) | cfd,all
+  (19, 180, 181) |    0(2d)    1(pt)    0(2d)    2(pt)    0(2d) | cfg,cgd,all
+  (57, 176, 185) |    1(pt)    0(2d)    1(pt)    1(pt)    1(pt) | cfd
+ (104, 153, 185) |    2(pt)    2(pt)    1(pt)    2(pt)    0(2d) | all
+  (95, 168, 193) |    1(pt)    1(pt)    0(2d)    1(pt)    0(2d) | cgd,all
+  (28, 195, 197) |    1(pt)    1(pt)    0(2d)    2(pt)    1(pt) | cgd
+  (84, 187, 205) |    1(pt)    2(pt)    0(2d)    1(pt)    2(pt) | cgd
+ (133, 156, 205) |    0(2d)    1(pt)    1(pt)    3(pt)    1(pt) | cfg
+  (21, 220, 221) |    0(2d)    1(pt)    1(pt)    1(pt)    1(pt) | cfg
+ (140, 171, 221) |    1(pt)    1(pt)    1(pt)    1(pt)    0(2d) | all
+  (60, 221, 229) |    0(2d)    0(2d)    0(2d)    2(pt)    0(2d) | cfg,cfd,cgd,all
+ (105, 208, 233) |    1(pt)    1(pt)    1(pt)    2(pt)    0(2d) | all
+ (120, 209, 241) |    1(pt)    1(pt)    0(2d)    2(pt)    2(pt) | cgd
+
+(a) killed by a rank-0 quotient: 39/39 = 100.0%
+(b) smallest face with a rank-0 E_(leg,E): (3, 4, 5); rank-0 leg curves (name, conductor): [('cfd', 240), ('cgd', 15)]
+faces neither killed nor certified hard (undetermined ranks): 0 []
+(c) faces with ALL five quotients of rank >= 1: 0; smallest: None; all: []
+all rank claims are certified by 2-descent bounds (no analytic input).

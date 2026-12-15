@@ -55,8 +55,7 @@ Files: `lean/lakefile.toml`, `lean/Cuboid/Basic.lean`, `lean/Cuboid/NoLines.lean
 * `[COMPUTED / EMPIRICAL (PYTHON)]`, an exact certificate: `scripts/01_no_lines_groebner.py`.
   Each reduced-row-echelon case of a line gives a reduced Gröbner basis {1} over ℚ, so there are
   no ℚ̄-solutions by the Nullstellensatz. This agrees with the Lean proof.
-* Not yet done: the integer ↔ rational-sphere equivalence of Target 1. Only the direction
-  "cuboid ⇒ point of S(ℚ)" (`PerfectCuboid.onS`) is formalised.
+* (Superseded in Session 3: both directions of the Target 1 equivalence are now proved.)
 * Dead end / environment: release.lean-lang.org is blocked (worked around via GitHub releases).
   cache.mathlib.org was blocked at first and then allowed.
 
@@ -136,3 +135,124 @@ X = c² > 0, so X = PE; but PE ∈ {5500, 87696, 70000, 20724} is never a square
 2. Formalise Target 1, the integer ↔ rational-sphere equivalence, in Lean.
 3. Investigate whether an elementary descent proving `MWHyp` for a single curve could be written
    in Lean via explicit homogeneous-space congruence obstructions.
+
+---
+
+## 2026-12-15 — Session 3: `pe_not_square`, Target 1 finished, face survey, descent for (3,4,5)
+
+Files: `lean/Cuboid/RightTriangle.lean` (new), `lean/Cuboid/Basic.lean`,
+`lean/Cuboid/FixedFace.lean`, `lean/Cuboid/Descent.lean` (new), `scripts/04_face_survey.py`,
+`scripts/05_descent_E15.py`, `scripts/check_axioms.lean`; outputs in `scripts/output/`.
+`lake build`: success, 0 warnings, no `sorry`/`admit`/`axiom` in `lean/`.
+`cd lean && lake env lean ../scripts/check_axioms.lean`: all 26 listed theorems use only
+`propext`, `Classical.choice`, `Quot.sound`.
+
+### Target 1a — universal non-square lemma
+* `[PROVED & VERIFIED (LEAN)]` `Cuboid.FRT.not_fermat_right_triangle`: `x⁴ − y⁴ = z²` over ℤ
+  forces `y = 0` or `z = 0` (Fermat's right triangle theorem). Mathlib only has `a⁴ + b⁴ ≠ c²`,
+  which is a different curve (conductor 64 vs 32). The proof is a minimal-counterexample descent
+  modelled on Mathlib's `Fermat42`. Take a minimal `|x|` with `gcd(x,y) = 1`; then `(y², z, x²)`
+  is a primitive Pythagorean triple.
+  - `y` odd: `m⁴ − n⁴ = (xy)²` with `m < x`.
+  - `y` even: `x² = t⁴ + 4s⁴`, and classifying `(t², 2s², x)` gives `t² = α⁴ − β⁴` with
+    `α < x` (`descent_aux`).
+* `[PROVED & VERIFIED (LEAN)]` `Cuboid.pe_not_square_prim` and `Cuboid.pe_not_square`: for
+  *every* Pythagorean triple `P² + Q² = E²` of positive integers (primitive or not), `P·E` is
+  not the square of a rational. Proof: divide by `gcd(P,Q)`. Then `gcd(p,e) = 1` gives `p = u²`,
+  `e = v²`, so `v⁴ − u⁴ = q²`.
+* `no_cuboid_face` now takes only `hP, hQ, hPQE, hMW`. The `m, m², (m+1)²` bracketing hypotheses
+  are gone, and the four instances were updated. New in `FixedFace.lean`:
+  - `no_cuboid_face_of`: a face `P:Q` is excluded as soon as `w² + P², w² + E² ∈ ℚ²` forces
+    `w = 0`.
+  - `face_of_MW`: `MWHyp` together with `pe_not_square` implies that hypothesis.
+
+### Target 1b — sphere ⇔ primitive cuboid
+* `[PROVED & VERIFIED (LEAN)]` in `Basic.lean`:
+  - `PerfectCuboid.Primitive` means `gcd(a,b,c) = 1`.
+  - `OnSphere x y z` means `x,y,z > 0`, `x²+y²+z² = 1` and `1−x², 1−y², 1−z² ∈ ℚ²`.
+  - `PerfectCuboid.onSphere`: a cuboid gives `(a/d, b/d, c/d)`, with `1−x² = (g/d)²` etc.
+  - `exists_primitive_of_nat`: divides any integer cuboid by `G = gcd(a,b,c)`. It uses
+    `G² ∣ e² ⇒ G ∣ e` and `gcd(Ga',Gb',Gc') = G·gcd(a',b',c')`.
+  - `OnSphere.exists_cuboid`: a sphere point gives a primitive cuboid with `x = a/d`,
+    `y = b/d`, `z = c/d`. Clear denominators by `N = den x·den y·den z`; integrality of the
+    diagonals comes from `Rat.isSquare_natCast_iff`.
+  - `exists_primitive_iff_onSphere`: a primitive perfect cuboid exists ⇔ `OnSphere` has a
+    rational point.
+
+### Target 2 — automated face survey (`scripts/04_face_survey.py`, cypari2)
+All primitive faces `(P,Q,E)`, `P<Q`, are generated from `(m,n)`. For each face the five
+quotients `E_cfg, E_cfd, E_cgd, E_fgd, E_all` are built. A rank is accepted only when it is
+certified by PARI `ellrank`: upper bound 0 from 2-descent, or lower bound ≥ 1 from an explicit
+point. `ellanalyticrank` overflowed the PARI stack for large conductors, so no analytic input is
+used. A face is "killed" if some rank-0 quotient has no torsion point with `X = c² > 0` making all
+the needed factors squares.
+
+* `[COMPUTED / EMPIRICAL (PYTHON+PARI)]` For **E ≤ 250**: 39 primitive faces.
+  - (a) **39/39 = 100 %** are killed by a rank-0 quotient.
+  - (b) The smallest face with a rank-0 `E_{leg,E}` is **(3,4,5)**: `E_cfd` (leg 3) has
+    `N = 240` and `E_cgd` (leg 4) has **`N = 15`**. The ranks for (3,4,5) are
+    cfg 0, cfd 0, cgd 0, fgd 1, all 0.
+  - (c) **No** face with E ≤ 250 has all five ranks ≥ 1.
+  Output: `scripts/output/04_face_survey.txt`.
+* `[COMPUTED / EMPIRICAL (PYTHON+PARI)]` For **E ≤ 3000**: 477 faces.
+  - 406 (85.1 %) are killed.
+  - 25 have an undetermined rank (2-descent gap, e.g. (48,575,577), (105,608,617)).
+  - 46 have all five quotients of certified rank ≥ 1. The **first genuinely hard face is
+    (161,240,289)**, then (44,483,485), (33,544,545), (200,609,641), …
+  Output: `scripts/output/04_face_survey_E3000.txt`.
+
+### Target 3 — elementary descent for the face (3,4,5), leg 4: `E₄₅ : Y² = X(X+16)(X+25)`, N = 15
+Verified by `scripts/05_descent_E15.py` (18 checks, all pass):
+* rank 0, torsion ℤ/4×ℤ/2
+* `δ(T) = {(1,1),(−1,−1),(5,1),(−5,−1)}`
+* `E₁₄ : Y² = X(X+1)(X+16)` is isogenous (also N = 15, same `a_p`)
+* every identity below
+
+The face problem (`w² + 16`, `w² + 25` both rational squares) is exactly the class-(1,1)
+homogeneous space of `E₄₅`. Local conditions on the other classes cannot help with it, so the
+descent has to work on this class.
+
+* `[PROVED & VERIFIED (LEAN)]` `Descent.face45_quartic`: `s = (F+w)/4` gives `w = 2(s²−1)/s` and
+  `(Ds)² = (4s²+1)(s²+4)`. With `s = ±M/N` in lowest terms, `(4M²+N²)(M²+4N²)` is a square, with
+  `M, N > 0` and `M ≠ N`.
+* `[PROVED & VERIFIED (LEAN)]` `Descent.quartic_classes`: `gcd ∣ 15`, from `4y − x = 15N²` and
+  `4x − y = 15M²`. The classes 3 and 15 are ruled out mod 3 (`three_dvd_of_dvd`). So either
+  - (I) `4M²+N² = A², M²+4N² = B²`, or
+  - (II) `4M²+N² = 5A², M²+4N² = 5B²`.
+* `[PROVED & VERIFIED (LEAN)]` `Descent.classI_trivial`: in (I), `M, N` cannot both be odd
+  (mod 8, `not_both_odd`). With `M = 2M'`, `t = N/M'` satisfies `t²+1 = □` and `t²+16 = □`, which
+  is the face problem of `E₁₄`.
+* `[PROVED & VERIFIED (LEAN)]` `Descent.face45_of_descent` and
+  `Descent.no_cuboid_face_3_4_of_descent`: **no perfect cuboid has a 3:4 face**, given two
+  hypotheses:
+  - `h14`: `t²+1, t²+16 ∈ ℚ² ⇒ t = 0`;
+  - `hII`: coprime solutions of (II) have `M = N`.
+
+  Also `Descent.h14_of_MW : MWHyp 1 4 → h14` (the torsion point `X = 4` would need `5 ∈ ℚ²`).
+* **Wall (logged as required)** `[IN PROGRESS — the remaining homogeneous spaces]`. The proof
+  is not unconditional. The remaining spaces are two 2-coverings of the isogenous curve
+  `E₁₄ : Y² = X(X+1)(X+16)` (both have Jacobian `E₁₄`, via `x = 4u²`):
+  - `F₁₄ : t² + 1 = □, t² + 16 = □` (class (1,1); trivial points `t = 0, ∞`);
+  - `D_II : u² + 4 = 5□, 4u² + 1 = 5□` (`u = N/M`; trivial points `u = ±1`).
+
+  `[COMPUTED / EMPIRICAL (PYTHON)]` Neither has a nontrivial point with numerators and
+  denominators below 300 or 400.
+  What remains is to close the loop. The pencil of quadrics of `F₁₄` has a member whose
+  parametrisation gives the fully split quartic `(3m−4n)(3m+4n)(5m−4n)(5m+4n) = □` (classes
+  `δ ∈ ±{1,2}`). The class `δ = 1`, `(4n)² + A² = (3m)²`, `(4n)² + B² = (5m)²`, maps back to
+  `F₄₅` by `w'' = 16n/A` (identity checked in the script). Heights along the loop are
+  `H(w'') ≈ H(w)^{1/4}`. A complete unconditional proof therefore needs:
+  - (i) the same treatment of `D_II` and of the classes `δ = −1, ±2`;
+  - (ii) a strict height inequality at each step.
+
+  That is a finite, Fermat-style minimal-counterexample argument, like `RightTriangle.lean` but
+  with roughly 4–6 linked homogeneous spaces. It is not done yet.
+
+### Next steps
+1. Close the descent loop for (3,4,5). Work out the classes `δ ∈ {−1, ±2}` of the `F₁₄` quartic
+   and the analogous step for `D_II` (Python first). Then formalise them as a single strong
+   induction on `max(M,N)` over the union of the homogeneous spaces. This would make
+   `no_cuboid_face_3_4` unconditional.
+2. Tighten the 25 undetermined faces with `ellrank` at higher effort, or with 4-descent.
+3. Study the first hard face (161,240,289): all five quotients have rank ≥ 1. Look at the genus-5
+   curve C_t directly (Chabauty needs rank J < 5; check the actual sum of ranks).
