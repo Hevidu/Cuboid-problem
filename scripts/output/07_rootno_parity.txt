@@ -1,0 +1,142 @@
+primitive faces with E <= 3000: 477
+eps(cfd)eps(cgd)eps(all) distribution: Counter({1: 241, -1: 236})
+product of all five (parity of rank J(C_t)): Counter({-1: 241, 1: 236})
+  eps(cfg) distribution: Counter({1: 243, -1: 234})
+  eps(cfd) distribution: Counter({1: 250, -1: 227})
+  eps(cgd) distribution: Counter({-1: 244, 1: 233})
+  eps(fgd) distribution: Counter({-1: 241, 1: 236})
+  eps(all) distribution: Counter({-1: 255, 1: 222})
+
+Congruence-law search (a feature 'determines' a target if every class has constant sign):
+  prod3   : determined by none of the tested features
+  prod5   : determined by none of the tested features
+  eps_cfg : determined by none of the tested features
+  eps_cfd : determined by none of the tested features
+  eps_cgd : determined by none of the tested features
+  eps_fgd : determined by none of the tested features
+  eps_all : determined by none of the tested features
+
+Local root numbers: for each prime l, distribution of w_l(cfd)w_l(cgd)w_l(all)
+   l = 2: {1: 238, -1: 239}
+   l = odd l | m n (m^2-n^2) (m^2+n^2): {1: 2067, -1: 2062}
+   odd l, by (l divides ..., l mod 8): w-product distribution
+     ('E', 1): {-1: 259}
+     ('E', 5): {-1: 494}
+     ('even leg', 1): {-1: 69}
+     ('even leg', 3): {1: 372}
+     ('even leg', 5): {-1: 271}
+     ('even leg', 7): {1: 190}
+     ('odd leg', 1): {-1: 99}
+     ('odd leg', 3): {1: 445}
+     ('odd leg', 5): {-1: 352}
+     ('odd leg', 7): {1: 246}
+     ('other', 1): {-1: 518}
+     ('other', 7): {1: 814}
+   w_2-product determined by (odd leg mod 16, even leg mod 32): True
+     (1, 0): {-1: 12}
+     (1, 8): {-1: 16}
+     (1, 16): {-1: 16}
+     (1, 24): {-1: 16}
+     (3, 4): {1: 14}
+     (3, 12): {1: 16}
+     (3, 20): {1: 16}
+     (3, 28): {1: 14}
+     (5, 4): {1: 15}
+     (5, 12): {1: 15}
+     (5, 20): {1: 15}
+     (5, 28): {1: 15}
+     (7, 0): {-1: 16}
+     (7, 8): {-1: 13}
+     (7, 16): {-1: 14}
+     (7, 24): {-1: 16}
+     (9, 0): {-1: 12}
+     (9, 8): {-1: 15}
+     (9, 16): {-1: 16}
+     (9, 24): {-1: 15}
+     (11, 4): {1: 11}
+     (11, 12): {1: 16}
+     (11, 20): {1: 16}
+     (11, 28): {1: 16}
+     (13, 4): {1: 16}
+     (13, 12): {1: 13}
+     (13, 20): {1: 15}
+     (13, 28): {1: 15}
+     (15, 0): {-1: 17}
+     (15, 8): {-1: 17}
+     (15, 16): {-1: 13}
+     (15, 24): {-1: 15}
+
+Exact laws tested on every face:
+  (L1) eps(cfd)eps(cgd)eps(all) = (2/odd leg) * prod_{odd l | PQE(Q^2-P^2)} (-chi_-4(l)): 477/477 faces
+  (L2) eps(cfg) eps(fgd) = -1: 245/477 faces
+  E_fgd ≅ E_cfg twisted by Q(i) (ellisisom): 477/477 faces
+  local split of eps(cfg)eps(fgd): (w_2 product, odd product) -> {(-1, 1): 123, (1, -1): 122, (1, 1): 117, (-1, -1): 115}  [w_inf product = (-1)^2 = +1]
+  odd l: (l mod 4, w_l(cfg) w_l(fgd)) counts: {(3, -1): 2067, (1, 1): 1309}
+  (L2') eps(cfg)eps(fgd) = w_2(cfg)w_2(fgd) * prod_{odd l | PQ(Q^2-P^2)} chi_-4(l): 477/477
+        w_2(cfg)w_2(fgd) determined by (odd leg mod 8, even leg mod 16): True
+          (1, 0): {1: 56}
+          (1, 8): {1: 62}
+          (3, 4): {-1: 57}
+          (3, 12): {-1: 62}
+          (5, 4): {-1: 61}
+          (5, 12): {-1: 58}
+          (7, 0): {1: 60}
+          (7, 8): {1: 61}
+
+Per-curve w_l at odd l | N, by (l divides: P_odd | Q_even | E | Q^2-P^2 only, l mod 4):
+   ('all', 'E', 1): {-1: 753}
+   ('all', 'P_odd', 1): {-1: 451}
+   ('all', 'P_odd', 3): {-1: 691}
+   ('all', 'Q^2-P^2', 1): {-1: 518}
+   ('all', 'Q^2-P^2', 3): {1: 814}
+   ('all', 'Q_even', 1): {-1: 340}
+   ('all', 'Q_even', 3): {-1: 562}
+   ('cfd', 'E', 1): {-1: 753}
+   ('cfd', 'P_odd', 1): {-1: 451}
+   ('cfd', 'P_odd', 3): {-1: 333, 1: 358}
+   ('cfd', 'Q_even', 1): {-1: 340}
+   ('cfd', 'Q_even', 3): {1: 308, -1: 254}
+   ('cfg', 'P_odd', 1): {-1: 451}
+   ('cfg', 'P_odd', 3): {-1: 691}
+   ('cfg', 'Q^2-P^2', 1): {-1: 518}
+   ('cfg', 'Q^2-P^2', 3): {1: 814}
+   ('cfg', 'Q_even', 1): {-1: 340}
+   ('cfg', 'Q_even', 3): {-1: 562}
+   ('cgd', 'E', 1): {-1: 753}
+   ('cgd', 'P_odd', 1): {-1: 451}
+   ('cgd', 'P_odd', 3): {1: 333, -1: 358}
+   ('cgd', 'Q_even', 1): {-1: 340}
+   ('cgd', 'Q_even', 3): {-1: 308, 1: 254}
+   ('fgd', 'P_odd', 1): {-1: 451}
+   ('fgd', 'P_odd', 3): {1: 691}
+   ('fgd', 'Q^2-P^2', 1): {-1: 518}
+   ('fgd', 'Q^2-P^2', 3): {-1: 814}
+   ('fgd', 'Q_even', 1): {-1: 340}
+   ('fgd', 'Q_even', 3): {1: 562}
+
+first 25 faces: (P,Q,E) eps[cfg,cfd,cgd,fgd,all] prod3
+   (3, 4, 5)  [1, 1, 1, -1, 1]  1
+   (5, 12, 13)  [1, 1, 1, -1, 1]  1
+   (8, 15, 17)  [1, 1, -1, -1, -1]  1
+   (7, 24, 25)  [-1, 1, 1, 1, 1]  1
+   (20, 21, 29)  [-1, -1, 1, 1, -1]  1
+   (12, 35, 37)  [1, 1, -1, -1, 1]  -1
+   (9, 40, 41)  [1, -1, 1, -1, -1]  1
+   (28, 45, 53)  [1, 1, -1, -1, 1]  -1
+   (11, 60, 61)  [1, -1, 1, -1, 1]  -1
+   (16, 63, 65)  [1, 1, 1, 1, 1]  1
+   (33, 56, 65)  [1, 1, -1, 1, 1]  -1
+   (48, 55, 73)  [-1, -1, -1, -1, 1]  1
+   (13, 84, 85)  [-1, -1, 1, -1, 1]  -1
+   (36, 77, 85)  [1, 1, 1, 1, -1]  -1
+   (39, 80, 89)  [-1, 1, -1, -1, 1]  -1
+   (65, 72, 97)  [1, -1, 1, 1, -1]  1
+   (20, 99, 101)  [-1, -1, 1, 1, -1]  1
+   (60, 91, 109)  [-1, -1, 1, 1, -1]  1
+   (15, 112, 113)  [1, -1, -1, -1, -1]  -1
+   (44, 117, 125)  [-1, 1, -1, 1, -1]  1
+   (88, 105, 137)  [1, -1, 1, -1, -1]  1
+   (17, 144, 145)  [1, -1, 1, 1, 1]  -1
+   (24, 143, 145)  [1, 1, 1, 1, 1]  1
+   (51, 140, 149)  [1, 1, -1, 1, 1]  -1
+   (85, 132, 157)  [-1, -1, 1, -1, -1]  1

@@ -5,3 +5,4 @@ public import Cuboid.NoLines
 public import Cuboid.RightTriangle
 public import Cuboid.FixedFace
 public import Cuboid.Descent
+public import Cuboid.Families

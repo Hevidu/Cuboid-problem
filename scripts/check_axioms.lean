@@ -25,3 +25,12 @@ import Cuboid
 #print axioms Cuboid.Descent.face45_of_descent
 #print axioms Cuboid.Descent.no_cuboid_face_3_4_of_descent
 #print axioms Cuboid.Descent.h14_of_MW
+#print axioms Cuboid.Families.saunderson_euler
+#print axioms Cuboid.Families.saunderson_diag
+#print axioms Cuboid.Families.quarticS_of_MW
+#print axioms Cuboid.Families.saunderson_no_cuboid
+#print axioms Cuboid.Families.saunderson_not_perfect
+#print axioms Cuboid.Families.dual_euler
+#print axioms Cuboid.Families.dual_diag
+#print axioms Cuboid.Families.dual_no_cuboid
+#print axioms Cuboid.Families.dual_not_perfect

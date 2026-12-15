@@ -1,0 +1,126 @@
+hard faces (all five quotients rank >= 1, E <= 3000): 46
+  (161, 240, 289): rank E_cfg in [1,1]  N = 153009570
+  (44, 483, 485): rank E_cfg in [2,2]  N = 1229178489
+  (33, 544, 545): rank E_cfg in [1,1]  N = 330818334
+  (200, 609, 641): rank E_cfg in [2,2]  N = 2015065290
+  (315, 572, 653): rank E_cfg in [1,1]  N = 3422804385
+  (429, 700, 821): rank E_cfg in [1,1]  N = 4593974385
+  (287, 816, 865): rank E_cfg in [2,2]  N = 742652106
+  (45, 1012, 1013): rank E_cfg in [1,1]  N = 3878941605
+  (448, 975, 1073): rank E_cfg in [1,1]  N = 2047284330
+  (517, 1044, 1165): rank E_cfg in [2,2]  N = 37001839413
+  (245, 1188, 1213): rank E_cfg in [1,1]  N = 1560773445
+  (140, 1221, 1229): rank E_cfg in [1,1]  N = 62873484135
+  (280, 1209, 1241): rank E_cfg in [1,1]  N = 117067071030
+  (799, 960, 1249): rank E_cfg in [2,2]  N = 6788280030
+  (748, 1035, 1277): rank E_cfg in [1,1]  N = 33013680315
+  (51, 1300, 1301): rank E_cfg in [1,1]  N = 5593727685
+  (931, 1020, 1381): rank E_cfg in [1,1]  N = 5888966685
+  (265, 1392, 1417): rank E_cfg in [1,1]  N = 12301087470
+  (55, 1512, 1513): rank E_cfg in [2,2]  N = 5274004890
+  (1007, 1224, 1585): rank E_cfg in [1,1]  N = 49726620678
+  (715, 1428, 1597): rank E_cfg in [1,1]  N = 390019174545
+  (80, 1599, 1601): rank E_cfg in [1,1]  N = 5825844570
+  (399, 1600, 1649): rank E_cfg in [1,1]  N = 9579188010
+  (741, 1540, 1709): rank E_cfg in [3,3]  N = 519937332915
+  (880, 1479, 1721): rank E_cfg in [2,2]  N = 229887640290
+  (688, 1785, 1913): rank E_cfg in [1,1]  N = 416454362310
+  (1121, 1560, 1921): rank E_cfg in [1,1]  N = 514554705210
+  (1092, 1595, 1933): rank E_cfg in [1,1]  N = 588516964035
+  (860, 1749, 1949): rank E_cfg in [1,1]  N = 872175955035
+  (915, 1748, 1973): rank E_cfg in [1,1]  N = 126712849935
+  (1357, 1476, 2005): rank E_cfg in [3,3]  N = 56270204697
+  (585, 2072, 2153): rank E_cfg in [2,2]  N = 399086368590
+  (715, 2052, 2173): rank E_cfg in [2,2]  N = 150772266645
+  (1496, 1647, 2225): rank E_cfg in [1,1]  N = 32482094106
+  (737, 2184, 2305): rank E_cfg in [1,1]  N = 1700827302174
+  (940, 2109, 2309): rank E_cfg in [1,1]  N = 1766511127815
+  (1692, 1885, 2533): rank E_cfg in [2,2]  N = 26212514055
+  (1632, 2015, 2593): rank E_cfg in [2,2]  N = 287084509530
+  (923, 2436, 2605): rank E_cfg in [2,2]  N = 2856721645869
+  (1207, 2376, 2665): rank E_cfg in [2,2]  N = 333666437874
+  (1095, 2552, 2777): rank E_cfg in [2,2]  N = 3712189286190
+  (936, 2623, 2785): rank E_cfg in [1,1]  N = 1228389127602
+  (848, 2745, 2873): rank E_cfg in [1,1]  N = 661076177790
+  (1679, 2400, 2929): rank E_cfg in [2,2]  N = 148136104830
+  (1425, 2632, 2993): rank E_cfg in [1,1]  N = 918296716470
+  (1768, 2415, 2993): rank E_cfg in [1,1]  N = 2888893619430
+faces with exact rank (lower = upper): 46/46
+
+probing the top 6 faces by rank, |n_i| <= 5:
+
+ face (741, 1540, 1709)  rank 3  generators (saturated):
+     [1445444, 3317293980]  canonical height 3.8692371998720331591677438686179449868
+     [-700245, 420613830]  canonical height 4.6055873155393109013772602165553105382
+     [5913180, 17792758620]  canonical height 4.3511231112739572673436616802549078307
+   points tested: 10640; distinct Euler bricks (c>0) found: 124; perfect: 0
+     n=(-2, 0, 0): c = 38475/4; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.2 (digits of num = 10)
+     n=(0, -2, 0): c = 83952/71; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 6.7 (digits of num = 11)
+     n=(0, 0, -2): c = 110979/92; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.2 (digits of num = 11)
+     n=(0, -2, 0): c = 613795/636; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.3 (digits of num = 13)
+     n=(-2, -2, 0): c = 166257/136; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.5 (digits of num = 11)
+     n=(-2, 0, 0): c = 16016/135; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 10.7 (digits of num = 11)
+
+ face (1357, 1476, 2005)  rank 3  generators (saturated):
+     [-52664049/25, 25068087324/125]  canonical height 5.0343950296203258084682894555472568427
+     [-1855824, 92791200]  canonical height 5.1681764349541725532651861568786595577
+     [-24135705148284/11082241, 837740686837054140/36892780289]  canonical height 14.922788087250541375132424206689088111
+   points tested: 10640; distinct Euler bricks (c>0) found: 124; perfect: 0
+     n=(-2, 0, 0): c = 42471/40; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 6.7 (digits of num = 10)
+     n=(0, -2, 0): c = 305877/100; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 11.1 (digits of num = 12)
+     n=(0, -2, 0): c = 2902800/4433; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 12.5 (digits of num = 14)
+     n=(-2, 0, 0): c = 8901920/4719; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 12.8 (digits of num = 15)
+     n=(-2, -2, 0): c = 127918203/48620; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 16.4 (digits of num = 17)
+     n=(-2, -2, 0): c = 1411341360/1853887; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 17.8 (digits of num = 20)
+
+ face (44, 483, 485)  rank 2  generators (saturated):
+     [-44436, 18885300]  canonical height 3.0379522639772935447505575933717234329
+     [1636404/25, 4537748292/125]  canonical height 5.9237302180153591136707965881844265231
+   points tested: 960; distinct Euler bricks (c>0) found: 24; perfect: 0
+     n=(-2, 0): c = 6325/12; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 6.5 (digits of num = 8)
+     n=(-2, 0): c = 1008/25; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 8.2 (digits of num = 9)
+     n=(0, -2): c = 1067605/2652; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 11.0 (digits of num = 13)
+     n=(0, -2): c = 731952/13865; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 13.7 (digits of num = 14)
+     n=(-2, -2): c = 1049353081/424080; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 14.1 (digits of num = 19)
+     n=(-2, 2): c = 301577760/2208161; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 14.5 (digits of num = 19)
+
+ face (200, 609, 641)  rank 2  generators (saturated):
+     [-194880, 72885120]  canonical height 4.0877417329066035923560248294643286238
+     [-10096205/81, 37156919030/729]  canonical height 9.8205926668027611260958238611398915194
+   points tested: 960; distinct Euler bricks (c>0) found: 24; perfect: 0
+     n=(-2, 0): c = 29920/39; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.2 (digits of num = 10)
+     n=(-2, 0): c = 118755/748; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 11.4 (digits of num = 12)
+     n=(0, -2): c = 22322045/3246012; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 18.6 (digits of num = 19)
+     n=(0, -2): c = 79072852320/4464409; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 21.8 (digits of num = 22)
+     n=(-2, 2): c = 35876632000/239487519; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 22.4 (digits of num = 23)
+     n=(-2, 2): c = 145847899071/179383160; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 22.5 (digits of num = 23)
+
+ face (287, 816, 865)  rank 2  generators (saturated):
+     [-215832, 113856072]  canonical height 4.2700108274796555997493209088700211564
+     [354215400/961, 12353210552760/29791]  canonical height 7.5504943440035281230394325766382114286
+   points tested: 960; distinct Euler bricks (c>0) found: 24; perfect: 0
+     n=(-2, 0): c = 290444/45; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 10.9 (digits of num = 11)
+     n=(-2, 0): c = 9180/253; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 9.3 (digits of num = 11)
+     n=(0, -2): c = 11859980/4947; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 12.8 (digits of num = 15)
+     n=(-2, -2): c = 12492909/91060; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 15.8 (digits of num = 16)
+     n=(-2, -2): c = 418147520/244959; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 15.9 (digits of num = 18)
+     n=(0, -2): c = 289636956/2964995; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 18.8 (digits of num = 19)
+
+ face (517, 1044, 1165)  rank 2  generators (saturated):
+     [-245225508/289, 1695243936804/4913]  canonical height 3.5004943583675479923909089194086873056
+     [-460636, -236742660]  canonical height 4.9014795168626590323903428633443940303
+   points tested: 960; distinct Euler bricks (c>0) found: 24; perfect: 0
+     n=(-2, 0): c = 10560/17; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 7.3 (digits of num = 9)
+     n=(-2, 0): c = 69513/80; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 10.1 (digits of num = 11)
+     n=(0, -2): c = 361665/112; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 7.5 (digits of num = 12)
+     n=(-2, -2): c = 224025/416; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 10.1 (digits of num = 12)
+     n=(0, -2): c = 142912/855; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 12.0 (digits of num = 13)
+     n=(-2, -2): c = 2580864/2575; X+E^2 square? False; log10 squarefree kernel of X+E^2 = 13.2 (digits of num = 14)
+
+SUMMARY (face, rank, #bricks, #perfect, min log10(kernel)/digits [1.0 = no structure])
+   ((741, 1540, 1709), 3, 124, 0, 0.6101866803905024)
+   ((1357, 1476, 2005), 3, 124, 0, 0.6690139440789623)
+   ((44, 483, 485), 2, 24, 0, 0.741298529521809)
+   ((200, 609, 641), 2, 24, 0, 0.9137702278254706)
+   ((287, 816, 865), 2, 24, 0, 0.843917887126482)
+   ((517, 1044, 1165), 2, 24, 0, 0.6286604902254623)

@@ -1,0 +1,39 @@
+PASS Saunderson: a^2+b^2 = e^2
+PASS Saunderson: a^2+c^2 = f^2
+PASS Saunderson: b^2+c^2 = g^2
+PASS Saunderson: a^2+b^2+c^2 = (m^2+n^2)^2 (X^4+72X^2Y^2+16Y^4), X=m^2-n^2, Y=mn
+PASS iota: (bc)^2+(ac)^2 = (c e)^2 etc. (dual brick is an Euler brick)
+PASS iota∘iota = abc·id
+PASS dual: A^2+B^2+C^2 = 4 m^2 n^2 (m^2-n^2)^2 Q1 Q2 Q3 Q4
+PASS dual: Q1 Q2 Q3 Q4 = (U^4+4V^4)(17U^4-16U^2V^2+4V^4), U=m^2+n^2, V=m^2+2mn-n^2
+PASS iota does not preserve the diagonal: Saunderson diag octic ≠ dual octic up to squares
+F_S(t) = t**8 + 68*t**6 - 122*t**4 + 68*t**2 + 1   (deg 8, squarefree -> genus 3)
+F_D(t) = (t**4 - 4*t**3 + 6*t**2 + 12*t + 5)*(t**4 + 4*t**3 + 6*t**2 - 12*t + 5)*(5*t**4 - 12*t**3 + 6*t**2 + 4*t + 1)*(5*t**4 + 12*t**3 + 6*t**2 - 4*t + 1)   (deg 16, squarefree -> genus 7)
+PASS F_S, F_D squarefree
+PASS F_S invariant under t->-t, t->1/t, t->(t+1)/(t-1) (D4 symmetry of the brick)
+PASS F_D invariant under t->-t, t->1/t, t->(t+1)/(t-1) (D4 symmetry of the brick)
+Saunderson:
+  C/tau y^2=f(v): genus 0: 16*(5*v**2 - 8*v + 4)
+  C/tau y^2=v f(v): genus 1: 16*v*(5*v**2 - 8*v + 4)
+   E: [a1..a6]=[0, 1, 0, -1, 15] N=160 rank in [1,1] tors=[2]
+  C/(tau·iota) y^2=f(v): genus 1: 64*(2*v - 1)*(5*v**2 - 8*v + 4)
+   E: [a1..a6]=[0, 0, 0, 13, 34] N=80 rank in [0,0] tors=[4]
+  C/(tau·iota) y^2=v f(v): genus 1: 64*v*(2*v - 1)*(5*v**2 - 8*v + 4)
+   E: [a1..a6]=[0, 1, 0, -1, 15] N=160 rank in [1,1] tors=[2]
+dual:
+  C/tau y^2=f(v): genus 1: 256*(v**2 + 4)*(17*v**2 - 16*v + 4)
+   E: [a1..a6]=[0, 0, 0, -7, 6] N=80 rank in [0,0] tors=[2, 2]
+  C/tau y^2=v f(v): genus 2: 256*v*(v**2 + 4)*(17*v**2 - 16*v + 4)
+  C/(tau·iota) y^2=f(v): genus 2: 1024*(2*v - 1)*(v**2 + 4)*(17*v**2 - 16*v + 4)
+  C/(tau·iota) y^2=v f(v): genus 2: 1024*v*(2*v - 1)*(v**2 + 4)*(17*v**2 - 16*v + 4)
+PASS Saunderson has a rank-0 elliptic quotient (2-descent bound 0), conductor 80
+PASS dual Saunderson has a rank-0 elliptic quotient Y^2=(v^2+4)(17v^2-16v+4), conductor 80
+E_S: y^2 = x(x^2+72x+16): N = 80 rank [0, 0] tors [4, [4], [[-4, 32]]]
+PASS E_S rank 0 and torsion {O,(0,0),(-4,±32)} (so x=r^2 forces r=0)
+PASS Q_D Jacobian: rank 0, #E(Q) = 4
+Q_D affine points v (height<=400): [Fraction(0, 1), Fraction(1, 1)]  (v=inf impossible: 17 not a square)
+PASS Q_D(Q) = {v=0 (Y=±4), v=1 (Y=±5)}: 4 points = #E_D(Q), hence all of Q_D(Q)
+pull-backs t: {Fraction(0, 1): [-I, I], Fraction(1, 1): [-1, 0, 1]}
+PASS pull-backs are degenerate: t in {0,±1,(inf)} or non-real
+PASS no Saunderson / dual-Saunderson perfect cuboid for 0<n<m<120
+ALL PASS
