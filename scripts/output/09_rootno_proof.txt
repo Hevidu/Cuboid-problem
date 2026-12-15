@@ -1,0 +1,87 @@
+PASS Frey substitution x=4X, y=8Y+4X gives Y^2+XY = X^3+((b-a-1)/4)X^2-(ab/16)X
+PASS Delta(x(x-a)(x+b)) = 16 a^2 b^2 (a+b)^2
+PASS c4(x(x-a)(x+b)) = 16 (a^2+ab+b^2)
+PASS cfg: roots 0,-A^2,-B^2 (no shift) equals Frey form x(x-a)(x+b) with a=-(m - n)**2*(m + n)**2, b=4*m**2*n**2
+PASS cBd: roots 0,-E^2,-B^2 (no shift) equals Frey form x(x-a)(x+b) with a=-(m**2 + n**2)**2, b=4*m**2*n**2
+PASS all: shift x -> x - B^2E^2: roots 0, E^2(B^2-A^2), B^4 equals Frey form x(x-a)(x+b) with a=-(m**2 + n**2)**2*(m**2 - 2*m*n - n**2)*(m**2 + 2*m*n - n**2), b=-16*m**4*n**4
+PASS cAd: cAd = (-1)-twist of x(x+A^2)(x-B^2)
+PASS fgd: fgd = (-1)-twist of x(x-(B^2-A^2))(x-B^2) = cfg shifted
+PASS cAd ≅ cBd^(-1): Frey curve x(x+A^2)(x-B^2) of cAd has the roots of cBd shifted by B^2
+PASS fgd ≅ cfg^(-1): Frey curve of fgd has the roots of cfg shifted by B^2
+   cfg: a+b = -(m**2 - 2*m*n - n**2)*(m**2 + 2*m*n - n**2);  Frey-model Delta = a^2 b^2 (a+b)^2 / 256 = 16*m**4*n**4*(m - n)**4*(m + n)**4*(m**2 - 2*m*n - n**2)**2*(m**2 + 2*m*n - n**2)**2/256
+   cBd: a+b = -(m - n)**2*(m + n)**2;  Frey-model Delta = a^2 b^2 (a+b)^2 / 256 = 16*m**4*n**4*(m - n)**4*(m + n)**4*(m**2 + n**2)**4/256
+   all: a+b = -(m - n)**4*(m + n)**4;  Frey-model Delta = a^2 b^2 (a+b)^2 / 256 = 256*m**8*n**8*(m - n)**8*(m + n)**8*(m**2 + n**2)**4*(m**2 - 2*m*n - n**2)**2*(m**2 + 2*m*n - n**2)**2/256
+   cAd~: a+b = -(m**2 + n**2)**2;  Frey-model Delta = a^2 b^2 (a+b)^2 / 256 = 16*m**4*n**4*(m - n)**4*(m + n)**4*(m**2 + n**2)**4/256
+   fgd~: a+b = -(m - n)**2*(m + n)**2;  Frey-model Delta = a^2 b^2 (a+b)^2 / 256 = 16*m**4*n**4*(m - n)**4*(m + n)**4*(m**2 - 2*m*n - n**2)**2*(m**2 + 2*m*n - n**2)**2/256
+PASS all: a + b = -A^4
+   (v_2(B) capped at 3) -> {(A^2 mod 16, E^2 mod 16, A = ±1 mod 8)}: {2: {(9, 9, False)}, 3: {(1, 1, True)}}
+PASS v_2(B)=2  =>  A^2 ≡ E^2 ≡ 9 (mod 16) and A ≡ ±3 (mod 8), i.e. (2/A) = -1
+PASS v_2(B)>=3 =>  A^2 ≡ E^2 ≡ 1 (mod 16) and A ≡ ±1 (mod 8), i.e. (2/A) = +1
+   (curve, v capped 3) -> {(a mod 8, 16|b, 4|(b-a-1), a2 mod 2, a4 mod 2, c4' mod 2)}:
+      ('all', 2) [(7, True, True, 0, 0, 1)]
+      ('all', 3) [(7, True, True, 0, 0, 1)]
+      ('cAd~', 2) [(7, True, True, 0, 1, 1)]
+      ('cAd~', 3) [(7, True, True, 0, 0, 1)]
+      ('cBd', 2) [(7, True, True, 0, 1, 1)]
+      ('cBd', 3) [(7, True, True, 0, 0, 1)]
+      ('cfg', 2) [(7, True, True, 0, 1, 1)]
+      ('cfg', 3) [(7, True, True, 0, 0, 1)]
+      ('fgd~', 2) [(7, True, True, 0, 1, 1)]
+      ('fgd~', 3) [(7, True, True, 0, 0, 1)]
+PASS Frey hypotheses hold for all five models: a ≡ -1 (mod 8), 16 | b; c4' = a^2+ab+b^2 odd
+PASS a2 even and a4 even for cfg, cBd (v>=3) and all (all v): node at (0,0) with split tangent
+   Tate's algorithm at 2 on 654 representatives (all classes mod 16, v_2(B) = 2..9):
+      ('all', 2) [('I8', 1, -1)]
+      ('all', 3) [('I16', 1, -1)]
+      ('all', 4) [('I24', 1, -1)]
+      ('all', 5) [('I32', 1, -1)]
+      ('all', 6) [('I40', 1, -1)]
+      ('all', 7) [('I48', 1, -1)]
+      ('all', 8) [('I56', 1, -1)]
+      ('all', 9) [('I64', 1, -1)]
+      ('cAd', 2) [('I4*', 4, -1)]
+      ('cAd', 3) [('I8*', 4, -1)]
+      ('cAd', 4) [('I12*', 4, -1)]
+      ('cAd', 5) [('I16*', 4, -1)]
+      ('cAd', 6) [('I20*', 4, -1)]
+      ('cAd', 7) [('I24*', 4, -1)]
+      ('cAd', 8) [('I28*', 4, -1)]
+      ('cAd', 9) [('I32*', 4, -1)]
+      ('cBd', 2) [('I0', 0, 1)]
+      ('cBd', 3) [('I4', 1, -1)]
+      ('cBd', 4) [('I8', 1, -1)]
+      ('cBd', 5) [('I12', 1, -1)]
+      ('cBd', 6) [('I16', 1, -1)]
+      ('cBd', 7) [('I20', 1, -1)]
+      ('cBd', 8) [('I24', 1, -1)]
+      ('cBd', 9) [('I28', 1, -1)]
+      ('cfg', 2) [('I0', 0, 1)]
+      ('cfg', 3) [('I4', 1, -1)]
+      ('cfg', 4) [('I8', 1, -1)]
+      ('cfg', 5) [('I12', 1, -1)]
+      ('cfg', 6) [('I16', 1, -1)]
+      ('cfg', 7) [('I20', 1, -1)]
+      ('cfg', 8) [('I24', 1, -1)]
+      ('cfg', 9) [('I28', 1, -1)]
+      ('fgd', 2) [('I4*', 4, -1)]
+      ('fgd', 3) [('I8*', 4, -1)]
+      ('fgd', 4) [('I12*', 4, -1)]
+      ('fgd', 5) [('I16*', 4, -1)]
+      ('fgd', 6) [('I20*', 4, -1)]
+      ('fgd', 7) [('I24*', 4, -1)]
+      ('fgd', 8) [('I28*', 4, -1)]
+      ('fgd', 9) [('I32*', 4, -1)]
+PASS 2-adic Kodaira type, f_2 and w_2 match the proof on every representative
+PASS odd l: every bad odd prime of every curve (477 faces, 16475 cases) is multiplicative (I_n), f=1, w_l = -((r0-s)/l)
+   node data r0 - s mod l (square => split, w=-1; -square => w = -chi_{-4}(l)):
+      cfg {'A': 'B^2', 'B': 'A^2', 'B^2-A^2': '-A^2'}
+      cAd {'A': 'E^2', 'B': '-A^2', 'E': 'A^2'}
+      cBd {'A': '-B^2', 'B': 'E^2', 'E': 'B^2'}
+      fgd {'A': '-B^2', 'B': '-A^2', 'B^2-A^2': 'B^2'}
+      all {'A': 'B^2E^2', 'B': 'A^2E^2', 'E': 'A^2B^2', 'B^2-A^2': '-B^4'}
+PASS (L1) holds on all 477 faces with E <= 3000
+PASS (L2') holds on all 477 faces with E <= 3000
+   classes (m,n) mod 16/32 with >= 3 faces and a constant 5-tuple of root numbers: 0
+   classes with more than one 5-tuple: 200 of 518
+PASS no congruence class mod 16 forces all five root numbers (each class with >=3 faces varies)
+ALL PASS

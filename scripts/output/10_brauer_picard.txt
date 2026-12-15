@@ -1,0 +1,63 @@
+== 1. singular locus ==
+PASS singular locus of S consists of exactly 48 points (found 48)
+PASS 24 of type I (over the coordinate points of P^2(a:b:c)), 24 of type II (over (1:±i:0) etc.)
+PASS every singular point is an A1 point (corank-1 Jacobian, nondegenerate tangent cone)
+== 2. curves ==
+PASS 92 curves: A 24, B 8, C 12, D 24, E 24  (got {'A': 24, 'B': 8, 'C': 12, 'D': 24, 'E': 24})
+PASS each conic = S cap P^2 is a single smooth conic; each quartic = S cap P^3 is a smooth complete intersection of two quadrics (genus 1, degree 4)
+   number of A1 points on each curve family: {'A': [6], 'B': [6], 'C': [8], 'D': [4], 'E': [4]}
+== 3. intersection matrix ==
+PASS each of the 19 hyperplanes a,b,c,d,e,f,g, a±b,a±c,b±c, a±id,b±id,c±id cuts S in listed curves of total degree 16, with an even number of components through each A1 point
+PASS every one of the 92 curves lies in one of these hyperplanes
+   p = 1009: |S(F_p)| = 1028576, tangential intersections at smooth points: 0
+PASS p=1009: pi^*H . X = deg X for all 19 hyperplanes H and all 140 generators X
+PASS p=1009: (pi^*H)^2 = 16 for all 19 hyperplanes
+   p = 2521: |S(F_p)| = 6397088, tangential intersections at smooth points: 0
+PASS p=2521: pi^*H . X = deg X for all 19 hyperplanes H and all 140 generators X
+PASS p=2521: (pi^*H)^2 = 16 for all 19 hyperplanes
+PASS intersection matrices at p = 1009 and p = 2521 coincide
+   distribution of C~.D~ over pairs of families: {('AA', 0): 276, ('AB', 0): 192, ('AC', 0): 288, ('AD', 0): 480, ('AD', 1): 96, ('AE', 0): 384, ('AE', 1): 192, ('BB', 0): 28, ('BC', 0): 96, ('BD', 0): 96, ('BD', 1): 96, ('BE', 0): 192, ('CC', 0): 42, ('CC', 2): 24, ('CD', 0): 96, ('CD', 1): 192, ('CE', 0): 96, ('CE', 1): 192, ('DD', 0): 168, ('DD', 2): 96, ('DD', 4): 12, ('DE', 0): 192, ('DE', 1): 192, ('DE', 2): 192, ('EE', 0): 168, ('EE', 2): 96, ('EE', 4): 12}
+== 4. lattice ==
+PASS rank of the 140 x 140 intersection matrix is 64 (got 64)
+PASS HNF basis has full rank 64
+   discriminant of Lambda = -268435456 = [-1, 1; 2, 28]
+   signature: [1, 63]
+PASS all 140 generators have integral Lambda-coordinates
+   discriminant group (elementary divisors of the Gram matrix): [8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2]
+PASS sigma permutes the 140 generators and preserves the intersection matrix
+PASS tau permutes the 140 generators and preserves the intersection matrix
+PASS the action matrices are integral, satisfy S.coord = coord.P, are commuting involutions
+PASS the action preserves the Gram matrix
+   rank of Lambda^<sigma> = 49
+   rank of Lambda^<tau> = 60
+   rank of Lambda^<sigma*tau> = 47
+   rank of Lambda^G = rank Pic(S~_Q) = 46
+== 5. H^1(G, Pic S~) ==
+   H^1(G, Pic S~_Qbar) elementary divisors: []   (order 1)
+PASS H^1(G, Pic S~) is finite
+   H^1(<sigma>  (base field Q(sqrt2)), Pic S~) : []
+   H^1(<tau>  (base field Q(i)), Pic S~) : []
+   H^1(<sigma tau>  (base field Q(sqrt-2)), Pic S~) : []
+== 6. open surface U = S~ - {abc = 0} ==
+PASS D_triv has 72 components: 24 conics + 48 exceptional curves (all A1 points lie over abc = 0)
+PASS D_triv is Galois stable
+   rank <D_triv> in Pic S~ = 58;  rank of units O(U_bar)^*/Qbar^* = 14;  rank Pic U_bar = 6
+   torsion of Pic(U_bar) = Lambda/<D_triv> : [2, 2]
+   H^1(G, Pic U_bar) elementary divisors: [2, 2, 2, 2, 2, 2, 2, 2, 2]
+   H^1(<sigma>, Pic U_bar) : [2, 2, 2, 2]
+   H^1(<tau>, Pic U_bar) : [2, 2, 2, 2, 2, 2]
+   H^1(<sigma tau>, Pic U_bar) : [2, 2, 2, 2, 2, 2]
+   unit lattice O(U_bar)^*/Qbar^* has rank 14
+   F2-dim of {v mod 2 : D.v in 2 Pic} = 16;  of units mod 2 = 14;  quotient = 2  (= dim Pic(U_bar)[2])
+PASS H^1_et(U_bar, mu_2) = (units/2) + Pic[2] has F2-dimension 14 + 2 = 16 (branch data count)
+PASS there are exactly 3 nonzero classes of Pic(U_bar)[2] modulo unit divisors
+   Pic[2] class: minimal odd branch locus has 16 components: ['E(-I,1,0,0,-I,-1,0)', 'E(-I,1,0,0,I,-1,0)', 'E(0,-I,1,I,-1,0,0)', 'E(0,-I,1,I,1,0,0)', 'E(0,0,1,0,-1,1,-1)', 'E(0,0,1,0,-1,1,1)', 'E(0,0,1,0,1,1,-1)', 'E(0,0,1,0,1,1,1)', 'E(0,I,1,I,-1,0,0)', 'E(0,I,1,I,1,0,0)', 'E(1,0,0,-1,-1,0,-1)', 'E(1,0,0,-1,-1,0,1)', 'E(1,0,0,-1,1,0,-1)', 'E(1,0,0,-1,1,0,1)', 'E(I,1,0,0,-I,1,0)', 'E(I,1,0,0,I,1,0)']
+   Pic[2] class: minimal odd branch locus has 16 components: ['E(-I,0,1,I,0,-1,0)', 'E(-I,0,1,I,0,1,0)', 'E(-I,1,0,0,I,-1,0)', 'E(-I,1,0,0,I,1,0)', 'E(0,0,1,0,1,-1,-1)', 'E(0,0,1,0,1,-1,1)', 'E(0,0,1,0,1,1,-1)', 'E(0,0,1,0,1,1,1)', 'E(0,1,0,1,0,-1,-1)', 'E(0,1,0,1,0,-1,1)', 'E(0,1,0,1,0,1,-1)', 'E(0,1,0,1,0,1,1)', 'E(I,0,1,I,0,-1,0)', 'E(I,0,1,I,0,1,0)', 'E(I,1,0,0,I,-1,0)', 'E(I,1,0,0,I,1,0)']
+   Pic[2] class: minimal odd branch locus has 16 components: ['E(-I,0,1,-I,0,-1,0)', 'E(-I,0,1,I,0,-1,0)', 'E(0,-I,1,-I,1,0,0)', 'E(0,-I,1,I,1,0,0)', 'E(0,1,0,-1,0,1,-1)', 'E(0,1,0,-1,0,1,1)', 'E(0,1,0,1,0,1,-1)', 'E(0,1,0,1,0,1,1)', 'E(0,I,1,-I,-1,0,0)', 'E(0,I,1,I,-1,0,0)', 'E(1,0,0,-1,-1,0,-1)', 'E(1,0,0,-1,-1,0,1)', 'E(1,0,0,1,-1,0,-1)', 'E(1,0,0,1,-1,0,1)', 'E(I,0,1,-I,0,1,0)', 'E(I,0,1,I,0,1,0)']
+   odd supports of unit divisors (sizes): [24, 24, 24, 24, 24, 24, 24, 24, 28, 28, 28, 28, 36, 36]
+== 7. smooth locus S^sm = S~ - exceptional curves:  Cl(S_bar) = Lambda/<E_x> ==
+PASS the 48 E_x are independent in Lambda (rank 48)
+   Cl(S_bar) = Lambda/<E_x> = Z^16 + torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   H^1(G, Cl(S_bar)) elementary divisors: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   results: {'disc': -268435456, 'rkG': 46, 'H1': [], 'picU_tors': [2, 2], 'H1U': [2, 2, 2, 2, 2, 2, 2, 2, 2], 'ClS_tors': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'H1ClS': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}
+ALL PASS
