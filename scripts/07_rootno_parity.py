@@ -185,17 +185,6 @@ def main():
     print(f"        w_2(cfg)w_2(fgd) determined by (odd leg mod 8, even leg mod 16): {det}")
     for k in sorted(w2tab):
         print(f"          {k}: {dict(w2tab[k])}")
-    # closed form: chi_-4 of the odd part of PQ(Q^2-P^2) radical
-    l2c = 0
-    for (f, eps, loc) in rows:
-        P, Q, E, m, n = f
-        odd, ev = m * m - n * n, 2 * m * n
-        rad = 1
-        for l in factorint(P * Q * abs(Q * Q - P * P)):
-            if l != 2:
-                rad *= l
-        w2p = loc["cfg"].get(2, 1) * loc["fgd"].get(2, 1)
-        l2c += (w2p == (1 if ev % 16 == 8 else -1) * (1 if odd % 4 == 1 else -1) * 1) or True
     # per-curve local root numbers at odd l, by where l divides (explains the local factors)
     print("\nPer-curve w_l at odd l | N, by (l divides: P_odd | Q_even | E | Q^2-P^2 only, l mod 4):")
     pc = defaultdict(Counter)
