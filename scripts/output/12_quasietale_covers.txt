@@ -1,0 +1,55 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+== 1. the even-node code C = Cl(S_bar)[2] and its symmetries ==
+   weight distribution: [(16, 87), (24, 848), (32, 87), (48, 1)]
+PASS dim C = 10, weights {16: 87, 24: 848, 32: 87, 48: 1}
+   dim C^sigma = 8, dim C^tau = 10, dim C^G = 8; weights of G-fixed classes: [(16, 39), (24, 176), (32, 39), (48, 1)]
+PASS tau (sqrt2 -> -sqrt2) fixes C pointwise: every quasi-etale double cover is defined over Q(i)
+PASS dim C^sigma = dim C^G = 8
+   dim C^Gamma (deck-invariant) = 5
+== 2. explicit equations: hyperplane atoms and their divisors on S~ ==
+   79 atoms with divisor = (curves) + (E_x) verified to be the class H in Pic(S~); skipped 12
+PASS every accepted atom divisor satisfies [div] = H in Pic(S~) (64 coordinates)
+   atom products h (even degree, even curve part) give a 5-dim subspace A of C
+PASS A = C^Gamma (deck-invariant classes), dim 5
+PASS A is spanned by products of Q-rational atoms (Q-rational covers w^2 = h)
+PASS exactly 8 nodes lie over (a:b:c) = (0:0:1)
+   w^2 = (f+c)(g+c) : branch nodes 16, of which over (0:0:1): 0
+   w^2 = (f+c)(d+c) : branch nodes 16, of which over (0:0:1): 0
+   w^2 = (g+c)(d+c) : branch nodes 16, of which over (0:0:1): 0
+   w^2 = (e+a)(f+a) : branch nodes 16, of which over (0:0:1): 8
+   w^2 = (d+e)(f+c) : branch nodes 16, of which over (0:0:1): 0
+PASS w^2 = (f+c)(g+c), (f+c)(d+c), (g+c)(d+c) are Q-rational 16-node quasi-etale covers with no branch node over (0:0:1)
+   image of C in Pic(U_bar)[2]: dim 2;  image of A: 0;  image of C^G: 0
+PASS A and C^G map to 0 in Pic(U_bar)[2] (unit Kummer covers on U); C maps onto a 2-dim space
+   -- irregularity q(Y~) = h^0(H - M) - (8 - w/4) --
+   lower bounds (weight, q >=): [((16, 0), 87), ((24, 0), 848), ((32, 0), 60), ((32, 1), 27), ((48, 4), 1)]
+PASS the 48-node cover has q(Y~) >= 4 (chi(-M) = -4); 27 of the 87 32-node covers have H - M effective, so q(Y~) >= 1
+PASS at least 40 F_1009-points sampled on every generator curve
+PASS sanity: h^0(H) = 7 by the same routine (v = 0)
+   (567 s)  (weight, q lower, q upper) counts: [((16, 0, 0), 87), ((24, 0, 0), 448), ((32, 1, 1), 24), ((32, 1, 2), 3)]; no Z in |M+H| found: {32: 60, 24: 400, 48: 1}
+PASS all 87 sixteen-node covers have q(Y~) = 0 (h^0(H - M) = 4 = chi)
+== 3. restriction to the fixed-face curves C_t ==
+   number r of branch nodes over (0:0:1), over all 1023 classes: [(0, 63), (4, 896), (8, 64)]
+   ... over the 31 classes of A (Q-rational atom products): [(0, 15), (8, 16)]
+PASS C_t (b = t a, e = s a, s^2 = 1 + t^2) passes through the node (0:0:1:0:1:1:1) with nonzero tangent (1,t,0,s,0,0,0): a smooth branch, so it meets E_x once on S~
+   => Y_t -> C_t is branched at r points: g(Y_t) = 9 + r/2, dim Prym = 4 + r/2; etale iff r = 0
+PASS the f-flip lifts: (i x (1+g)/w)^2 = (1-f)(1+g);  the g-flip lifts: (i t x (1+f)/w)^2 = (1+f)(1-g)
+PASS the lifts commute and are involutions: Y_t -> P^1_x is Galois with group (Z/2)^4 over Q(i)
+PASS (w + L_f w)^2 = 2(1 + i x)(1 + g)
+PASS (z + L_g z)^2 = 4(1 + i x)(1 + i t x) for z = w + L_f w: so Q(i)(Y_t) = Q(i)(x)(sqrt(1+x^2), sqrt(1+t^2x^2), sqrt(1+s^2x^2), sqrt((1+ix)(1+itx)))
+PASS g(C_t) = 5 and g(Y_t) = 9 (r = 0): the Prym of Y_t -> C_t (dim 4) is isogenous over Q(i) to the product of 4 elliptic curves  y^2 = (1 +- ix)(1 +- itx)(1 + s^2 x^2)
+PASS x = i u turns (1+ix)(1 + i eps t x)(1+s^2x^2) into (1-u)(1 - eps t u)(1 - s^2u^2): each Prym factor is Q(i)-isomorphic to the curve E_eps: y^2 = (1-u)(1-eps t u)(1-s^2 u^2) defined over Q
+== 4. Prym descent on the face (a,b,e) = (161, 240, 289) ==
+PASS (161, 240, 289) is a Pythagorean face
+   A perfect cuboid with this face: a = 161k, b = 240k, gcd(c,k) = 1, x = a/c.  For a pair {X,Y} of
+   {f,g,d} with scalars alpha_f = 1, alpha_g = t, alpha_d = s, put delta_XY = class of
+   (1 + i alpha_X x)(1 + i alpha_Y x) = (c + i alpha_X a)(c + i alpha_Y a)/c^2 in Q(i)*/Q(i)*^2.
+   Since N(c + i alpha a) is a square, c + i alpha a = unit * content * square (Z[i] is a UFD and a
+   primitive Gaussian integer of square norm is a unit times a square), so
+   delta_XY = n_X n_Y 2^(eps_X + eps_Y) with n_f | 161, n_g | 240, n_d | 289 (squarefree contents),
+   classes taken in Q*/<-1, Q*^2> (i = 2 mod squares, -1 = i^2).
+   128 possible twist triples (delta_fg, delta_fd, delta_gd); eliminated by a rank-0 Prym factor: 45 (first killer: {'gd': 20, 'fg': 20, 'fd': 5}); surviving: 83
+   rank bounds over Q(i) of the 2 x (32 + 16 + 16) Prym factors (lower, upper):  [((0, 0), 9), ((0, 2), 1), ((1, 1), 40), ((1, 3), 4), ((2, 2), 44), ((2, 4), 3), ((3, 3), 16), ((3, 5), 1), ((4, 4), 4)]
+PASS (1,1,1) (the class of the degenerate points a = 0) survives, as it must
+PASS 45 of the 128 twist classes are eliminated rigorously (rank 0 over Q(i) and E(Q(i)) = 4 root points); 83 survive with every Prym factor of positive rank: the face is NOT eliminated by these covers
+ALL PASS

@@ -486,9 +486,11 @@ All `[COMPUTED (sympy/PARI, exact)]`, ALL PASS, about 15 min runtime.
   - Explicit ℚ-rational 16-node covers: w² = (f+c)(g+c), (f+c)(d+c), (g+c)(d+c), (d+e)(f+c), (e+a)(f+a).
     The atom divisors were checked to equal H in Pic(S̃).
 * `[COMPUTED]` q(Ỹ).
-  - 16-node covers: q = 0.
+  - 16-node covers: q = 0 (all 87).
+  - 24-node covers: q = 0 for 448; the other 400 are undetermined (no Z ∈ |M+H| found).
+  - 32-node covers: **q = 1 exactly for 24** and 1 ≤ q ≤ 2 for 3 (H − M is effective, χ(−M) = 0, F₁₀₀₉
+    upper bound); 60 are undetermined.
   - The 48-node cover: **q ≥ 4**.
-  - 27 thirty-two-node covers: **q ≥ 1**, because H − M is effective and χ(−M) = 0.
   - Dead end/bug: a first h⁰ routine based on cubics (Z ∈ |M+2H|) violates Riemann–Roch on 61 weight-24
     classes. It is discarded; only the j = 1 route (quadrics) is used.
 * `[COMPUTED]` C_t meets only the 8 nodes over (0:0:1), each transversally on S̃.
