@@ -17,3 +17,11 @@ import Cuboid
 #print axioms Cuboid.exists_primitive_of_nat
 #print axioms Cuboid.OnSphere.exists_cuboid
 #print axioms Cuboid.exists_primitive_iff_onSphere
+#print axioms Cuboid.no_cuboid_face_of
+#print axioms Cuboid.face_of_MW
+#print axioms Cuboid.Descent.face45_quartic
+#print axioms Cuboid.Descent.quartic_classes
+#print axioms Cuboid.Descent.classI_trivial
+#print axioms Cuboid.Descent.face45_of_descent
+#print axioms Cuboid.Descent.no_cuboid_face_3_4_of_descent
+#print axioms Cuboid.Descent.h14_of_MW

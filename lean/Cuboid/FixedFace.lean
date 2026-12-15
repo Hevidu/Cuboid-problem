@@ -154,13 +154,12 @@ theorem no_cuboid_of_MW (P E : ℕ) (hns : ∀ w : ℚ, w ^ 2 ≠ (P : ℚ) * E)
   · have : (0 : ℚ) ≤ (P : ℚ) * E := by positivity
     linarith
 
-/-- **Face corollary.**  Let `P, Q, E` be a Pythagorean triple (`P² + Q² = E²`) such that
-the rational points of `Y² = X(X+P²)(X+E²)` have `X ∈ {0, -P², -E², ±PE}`.  (`PE` is never a
-rational square, by `pe_not_square`.)  Then no perfect cuboid has an `(a,b)` face of shape `P : Q` (in either orientation).
-By the symmetry of the cuboid equations the same applies to the faces `(a,c)` and `(b,c)`. -/
-theorem no_cuboid_face (P Q E : ℕ) (hP : 0 < P) (hQ : 0 < Q) (hPQE : P ^ 2 + Q ^ 2 = E ^ 2)
-    (hMW : ∀ X Y : ℚ, Y ^ 2 = X * (X + (P : ℚ) ^ 2) * (X + (E : ℚ) ^ 2) →
-      X = 0 ∨ X = -(P : ℚ) ^ 2 ∨ X = -(E : ℚ) ^ 2 ∨ X = (P : ℚ) * E ∨ X = -((P : ℚ) * E))
+/-- **Face reduction.**  If `w² + P²` and `w² + E²` are rational squares only for `w = 0`, and
+`P² + Q² = E²`, then no perfect cuboid has an `(a,b)` face of shape `P : Q` (in either
+orientation).  By the symmetry of the cuboid equations the same applies to the faces `(a,c)` and
+`(b,c)`. -/
+theorem no_cuboid_face_of (P Q E : ℕ) (hP : 0 < P) (hPQE : P ^ 2 + Q ^ 2 = E ^ 2)
+    (hface : ∀ w F D : ℚ, w ^ 2 + (P : ℚ) ^ 2 = F ^ 2 → w ^ 2 + (E : ℚ) ^ 2 = D ^ 2 → w = 0)
     (C : PerfectCuboid) : Q * C.a ≠ P * C.b ∧ Q * C.b ≠ P * C.a := by
   obtain ⟨-, hf, hg, hd⟩ := C.onS
   have hP' : (P : ℚ) ≠ 0 := by positivity
@@ -171,20 +170,37 @@ theorem no_cuboid_face (P Q E : ℕ) (hP : 0 < P) (hQ : 0 < Q) (hPQE : P ^ 2 + Q
   constructor
   · intro h
     have h' : (Q : ℚ) * C.a = P * C.b := by exact_mod_cast h
-    refine no_cuboid_of_MW P E (pe_not_square hP hQ hPQE) hMW (k := (C.a : ℚ) / P) (z := C.c)
-      (F := C.f)
-      (D := C.d) (div_ne_zero ha hP') hc ?_ ?_
-    · field_simp; linear_combination hf
-    · field_simp
-      linear_combination (P : ℚ) ^ 2 * hd + (C.a : ℚ) ^ 2 * hE + ((Q : ℚ) * C.a + P * C.b) * h'
+    have := hface ((C.c : ℚ) * P / C.a) ((C.f : ℚ) * P / C.a) ((C.d : ℚ) * P / C.a)
+      (by field_simp; linear_combination hf)
+      (by field_simp
+          linear_combination (P : ℚ) ^ 2 * hd + (C.a : ℚ) ^ 2 * hE + ((Q : ℚ) * C.a + P * C.b) * h')
+    exact hc (by simpa [hP', ha] using this)
   · intro h
     have h' : (Q : ℚ) * C.b = P * C.a := by exact_mod_cast h
-    refine no_cuboid_of_MW P E (pe_not_square hP hQ hPQE) hMW (k := (C.b : ℚ) / P) (z := C.c)
-      (F := C.g)
-      (D := C.d) (div_ne_zero hb hP') hc ?_ ?_
-    · field_simp; linear_combination hg
-    · field_simp
-      linear_combination (P : ℚ) ^ 2 * hd + (C.b : ℚ) ^ 2 * hE + ((Q : ℚ) * C.b + P * C.a) * h'
+    have := hface ((C.c : ℚ) * P / C.b) ((C.g : ℚ) * P / C.b) ((C.d : ℚ) * P / C.b)
+      (by field_simp; linear_combination hg)
+      (by field_simp
+          linear_combination (P : ℚ) ^ 2 * hd + (C.b : ℚ) ^ 2 * hE + ((Q : ℚ) * C.b + P * C.a) * h')
+    exact hc (by simpa [hP', hb] using this)
+
+/-- The Mordell–Weil hypothesis plus `PE ∉ ℚ²` gives the face hypothesis of `no_cuboid_face_of`. -/
+theorem face_of_MW (P E : ℕ) (hns : ∀ w : ℚ, w ^ 2 ≠ (P : ℚ) * E)
+    (hMW : ∀ X Y : ℚ, Y ^ 2 = X * (X + (P : ℚ) ^ 2) * (X + (E : ℚ) ^ 2) →
+      X = 0 ∨ X = -(P : ℚ) ^ 2 ∨ X = -(E : ℚ) ^ 2 ∨ X = (P : ℚ) * E ∨ X = -((P : ℚ) * E))
+    (w F D : ℚ) (hF : w ^ 2 + (P : ℚ) ^ 2 = F ^ 2) (hD : w ^ 2 + (E : ℚ) ^ 2 = D ^ 2) : w = 0 := by
+  by_contra hw
+  exact no_cuboid_of_MW P E hns hMW (k := 1) (z := w) (F := F) (D := D) one_ne_zero hw
+    (by rw [mul_one]; exact hF) (by rw [mul_one]; exact hD)
+
+/-- **Face corollary.**  Let `P, Q, E` be a Pythagorean triple (`P² + Q² = E²`) such that
+the rational points of `Y² = X(X+P²)(X+E²)` have `X ∈ {0, -P², -E², ±PE}`.  (`PE` is never a
+rational square, by `pe_not_square`.)  Then no perfect cuboid has an `(a,b)` face of shape `P : Q`
+(in either orientation). -/
+theorem no_cuboid_face (P Q E : ℕ) (hP : 0 < P) (hQ : 0 < Q) (hPQE : P ^ 2 + Q ^ 2 = E ^ 2)
+    (hMW : ∀ X Y : ℚ, Y ^ 2 = X * (X + (P : ℚ) ^ 2) * (X + (E : ℚ) ^ 2) →
+      X = 0 ∨ X = -(P : ℚ) ^ 2 ∨ X = -(E : ℚ) ^ 2 ∨ X = (P : ℚ) * E ∨ X = -((P : ℚ) * E))
+    (C : PerfectCuboid) : Q * C.a ≠ P * C.b ∧ Q * C.b ≠ P * C.a :=
+  no_cuboid_face_of P Q E hP hPQE (face_of_MW P E (pe_not_square hP hQ hPQE) hMW) C
 
 /-- The Mordell–Weil hypothesis for `Y² = X(X+P²)(X+E²)` (rank 0, torsion `ℤ/4 × ℤ/2`). -/
 def MWHyp (P E : ℚ) : Prop :=

@@ -1,0 +1,23 @@
+E45: X(X+16)(X+25) conductor 15 ellrank [0, 0, 0, []] torsion [4, 2]
+E14: X(X+1)(X+16) conductor 15 ellrank [0, 0, 0, []] torsion [4, 2]
+PASS E45, E14 isogenous (same conductor 15, same a_p for p<200)
+delta(T): {0: (1, 1), -16: (-1, -1), -25: (-1, -1), 20: (5, 1), -20: (-5, -1)}
+PASS delta(T) = {(1,1),(-1,-1),(5,1),(-5,-1)}
+PASS w^2+16 = (2(s^2+1)/s)^2
+PASS s^2 (w^2+25) = (4s^2+1)(s^2+4)
+PASS (F+w)(F-w) = 16 and F+w = 4s => w = 2(s - 1/s)
+PASS 4y - x = 15 n^2
+PASS 4x - y = 15 m^2
+PASS squares mod 3: 4a^2+b^2 = 0 mod 3 => a = b = 0 mod 3
+coprime (m,n), m,n < 400, with (4m^2+n^2)(m^2+4n^2) square: [(0, 1), (1, 0), (1, 1)]
+PASS only trivial (m,n) in {(0,1),(1,0),(1,1)} up to 400
+PASS class I with m = 2m': 4m^2+n^2 = n^2 + 16 m'^2
+PASS class I with m = 2m': m^2+4n^2 = 4(m'^2 + n^2)
+PASS both odd impossible: 4a^2+b^2 mod 8 = 5 for a,b odd
+PASS squares mod 8 are 0,1,4
+PASS X(X+4)(4X+1) = x(x+1)(x+16)/16 with x = 4X  (so D_I, D_II -> E14: (4uAB)^2 resp. (4uAB*5)^2)
+D_II coprime solutions with m,n < 300: [(1, 1)]
+PASS D_II has only m = n = 1 below 300
+PASS return map: u''^2+16 = 16(16n^2+A^2)/A^2
+PASS return map: 256 n^2 + 25 A^2 = 9 B^2 when A^2 = 9m^2-16n^2, B^2 = 25m^2-16n^2
+ALL PASS
