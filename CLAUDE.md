@@ -1,7 +1,13 @@
 # Perfect Cuboid Research Workspace
 
 ## Objective
-Investigate the **Perfect Cuboid Problem** (rational points on the smooth complete intersection of four quadrics in $\mathbb{P}^6$, or equivalently positive integers $a, b, c, e, f, g, d$ satisfying $a^2+b^2=e^2$, $a^2+c^2=f^2$, $b^2+c^2=g^2$, $a^2+b^2+c^2=d^2$).
+Investigate the **Perfect Cuboid Problem** (rational points on the complete intersection $S$ of four quadrics in $\mathbb{P}^6$, or equivalently positive integers $a, b, c, e, f, g, d$ satisfying $a^2+b^2=e^2$, $a^2+c^2=f^2$, $b^2+c^2=g^2$, $a^2+b^2+c^2=d^2$).
+
+**Geometry of $S$ (verified, `scripts/10_brauer_picard.py`):** $S$ is **not smooth**. It has exactly **48 $A_1$ singularities (nodes), all lying over $abc = 0$**:
+- 24 over the coordinate points of $\mathbb{P}^2(a{:}b{:}c)$, e.g. $(0{:}0{:}1{:}0{:}\pm1{:}\pm1{:}\pm1)$;
+- 24 over $(1{:}\pm i{:}0)$, $(1{:}0{:}\pm i)$, $(0{:}1{:}\pm i)$, e.g. $(1{:}i{:}0{:}0{:}\pm1{:}\pm i{:}0)$.
+
+Work on the minimal resolution $\tilde S$, which has $K^2 = 16$, $p_g = 7$, $q = 0$, $\rho = 64$ and $\operatorname{disc} \operatorname{Pic} = -2^{28}$.
 
 Do **not** summarize known literature or repeat standard obstructions (local/congruence failures, Brauer–Manin, Bombieri–Lang) unless directly required for a computation. Focus exclusively on **concrete, verifiable sub-problems**.
 

@@ -1,0 +1,71 @@
+== 0. numerical invariants ==
+   chi(O) = 8, K^2 = 16, c_2 = 80, b_2 = 78, h^11 = 64, signature = -48
+PASS chi = 8, c_2 = 80, b_2 = 78, h^{1,1} = 64 = rho(S~) (Session 5), so rank T(S~) = 14
+PASS signature (K^2 - 2c_2)/3 = -48 = b+ - b-  with b+ = 2p_g + 1 = 15, b- = 63
+PASS det d(F)/d(e,f,g,d) = 16 e f g d, so Omega = da db/(16efgd) has deck character chi_efgd
+   h^{2,0} by character: a,b,c -> efgd (3); e -> fgd; f -> egd; g -> efd; d -> efg (1 each)
+PASS rank T_chi >= 2 h^{2,0}_chi and sum = 14 = rank T  =>  rank T(K_d)=T(K_e)=T(K_f)=T(K_g)=2, rank T(X_oct) = 6, all other characters purely algebraic
+PASS every deck transformation permutes the 140 generators and preserves the intersection matrix
+PASS deck group commutes with Galois on generators
+   rank Lambda_chi: {'1': 10, 'e': 6, 'f': 6, 'g': 6, 'd': 4, 'ef': 4, 'eg': 4, 'ed': 2, 'fg': 4, 'fd': 2, 'gd': 2, 'efg': 4, 'efd': 2, 'egd': 2, 'fgd': 2, 'efgd': 4}
+PASS sum of rank Lambda_chi = 64
+== 1. transcendental Frobenius traces t_p on each deck character, 3 <= p < 200 ==
+   p = 3  t_p: {'efg': 2, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': -6}  tr(Frob|Lambda_chi): {'efg': -4, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 4}
+   p = 5  t_p: {'efg': 0, 'fgd': -6, 'egd': -6, 'efd': -6, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': -2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 7  t_p: {'efg': 0, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': 2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 11  t_p: {'efg': -14, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': 42}  tr(Frob|Lambda_chi): {'efg': -4, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 4}
+   p = 13  t_p: {'efg': 0, 'fgd': 10, 'egd': 10, 'efd': 10, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': -2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 17  t_p: {'efg': 2, 'fgd': -30, 'egd': -30, 'efd': -30, 'efgd': 6}  tr(Frob|Lambda_chi): {'efg': 4, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 4}
+   p = 19  t_p: {'efg': 34, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': -102}  tr(Frob|Lambda_chi): {'efg': -4, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 4}
+   p = 23  t_p: {'efg': 0, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': 2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 29  t_p: {'efg': 0, 'fgd': 42, 'egd': 42, 'efd': 42, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': -2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 31  t_p: {'efg': 0, 'fgd': 0, 'egd': 0, 'efd': 0, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': 2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 37  t_p: {'efg': 0, 'fgd': -70, 'egd': -70, 'efd': -70, 'efgd': 0}  tr(Frob|Lambda_chi): {'efg': -2, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 2}
+   p = 41  t_p: {'efg': -46, 'fgd': 18, 'egd': 18, 'efd': 18, 'efgd': -138}  tr(Frob|Lambda_chi): {'efg': 4, 'fgd': 2, 'egd': 2, 'efd': 2, 'efgd': 4}
+   ...
+PASS for every character with |T| <= 2 (and T = {}) the transcendental trace is 0 (rational pieces) for all 45 primes 3 <= p < 200
+PASS t_p(K_d) = chi_{-4}(p) * 2(x^2 - 2y^2) for p = x^2+2y^2, 0 for p = 5,7 mod 8  (CM by Q(sqrt-2))
+PASS t_p(K_e) = t_p(K_f) = t_p(K_g) = 2(x^2 - y^2) for p = x^2 + y^2 with x odd, 0 for p = 3 mod 4 (CM by Q(i)); t_p(X_oct) = 3 * 2(x^2 - 2y^2)  [same check]
+PASS global consistency: #S~(F_p) - 1 - p^2 - p tr(Frob|Lambda) = sum of the five transcendental traces
+PASS t_p(K_e) = a_p(eta(4tau)^6) for all 3 <= p < 200
+PASS t_p(X_oct)/3 = a_p(eta(tau)^2 eta(2tau) eta(4tau) eta(8tau)^2) for all 3 <= p < 200, and t_p(K_d) = chi_{-4}(p) a_p of the same form
+== 2. characteristic polynomials of Frobenius on T_chi (counts over F_{p^k}) ==
+   p=3 efg   power sums {1: Fraction(2, 1), 2: Fraction(-14, 1), 3: Fraction(-46, 1), 4: Fraction(34, 1)}  ->  eps=1: x**2 - 2*x + 9
+   p=3 fgd   power sums {1: Fraction(0, 1), 2: Fraction(18, 1), 3: Fraction(0, 1), 4: Fraction(162, 1)}  ->  eps=-1: (x - 3)*(x + 3)
+   p=3 egd   power sums {1: Fraction(0, 1), 2: Fraction(18, 1), 3: Fraction(0, 1), 4: Fraction(162, 1)}  ->  eps=-1: (x - 3)*(x + 3)
+   p=3 efd   power sums {1: Fraction(0, 1), 2: Fraction(18, 1), 3: Fraction(0, 1), 4: Fraction(162, 1)}  ->  eps=-1: (x - 3)*(x + 3)
+   p=3 efgd  power sums {1: Fraction(-6, 1), 2: Fraction(-42, 1), 3: Fraction(138, 1), 4: Fraction(102, 1)}  ->  eps=1: (x**2 + 2*x + 9)**3
+   p=5 efg   power sums {1: Fraction(0, 1), 2: Fraction(50, 1), 3: Fraction(0, 1)}  ->  eps=-1: (x - 5)*(x + 5)
+   p=5 fgd   power sums {1: Fraction(-6, 1), 2: Fraction(-14, 1), 3: Fraction(234, 1)}  ->  eps=1: x**2 + 6*x + 25
+   p=5 egd   power sums {1: Fraction(-6, 1), 2: Fraction(-14, 1), 3: Fraction(234, 1)}  ->  eps=1: x**2 + 6*x + 25
+   p=5 efd   power sums {1: Fraction(-6, 1), 2: Fraction(-14, 1), 3: Fraction(234, 1)}  ->  eps=1: x**2 + 6*x + 25
+   p=5 efgd  power sums {1: Fraction(0, 1), 2: Fraction(150, 1), 3: Fraction(0, 1)}  ->  eps=1: (x**2 + 25)*(x**4 - 100*x**2 + 625); eps=-1: (x - 5)**3*(x + 5)**3
+   p=7 efg   power sums {1: Fraction(0, 1), 2: Fraction(98, 1)}  ->  eps=-1: (x - 7)*(x + 7)
+   p=7 fgd   power sums {1: Fraction(0, 1), 2: Fraction(98, 1)}  ->  eps=-1: (x - 7)*(x + 7)
+   p=7 egd   power sums {1: Fraction(0, 1), 2: Fraction(98, 1)}  ->  eps=-1: (x - 7)*(x + 7)
+   p=7 efd   power sums {1: Fraction(0, 1), 2: Fraction(98, 1)}  ->  eps=-1: (x - 7)*(x + 7)
+   p=11 efg   power sums {1: Fraction(-14, 1), 2: Fraction(-46, 1), 3: Fraction(2338, 1)}  ->  eps=1: x**2 + 14*x + 121
+   p=11 fgd   power sums {1: Fraction(0, 1), 2: Fraction(242, 1), 3: Fraction(0, 1)}  ->  eps=-1: (x - 11)*(x + 11)
+   p=11 egd   power sums {1: Fraction(0, 1), 2: Fraction(242, 1), 3: Fraction(0, 1)}  ->  eps=-1: (x - 11)*(x + 11)
+   p=11 efd   power sums {1: Fraction(0, 1), 2: Fraction(242, 1), 3: Fraction(0, 1)}  ->  eps=-1: (x - 11)*(x + 11)
+   p=11 efgd  power sums {1: Fraction(42, 1), 2: Fraction(-138, 1), 3: Fraction(-7014, 1)}  ->  eps=1: (x**2 - 14*x + 121)**3; eps=-1: x**6 - 42*x**5 + 951*x**4 - 12908*x**3 - 115071*x**2 + 614922*x - 1771561
+   p=13 efg   power sums {1: Fraction(0, 1), 2: Fraction(338, 1)}  ->  eps=-1: (x - 13)*(x + 13)
+   p=13 fgd   power sums {1: Fraction(10, 1), 2: Fraction(-238, 1)}  ->  eps=1: x**2 - 10*x + 169
+   p=13 egd   power sums {1: Fraction(10, 1), 2: Fraction(-238, 1)}  ->  eps=1: x**2 - 10*x + 169
+   p=13 efd   power sums {1: Fraction(10, 1), 2: Fraction(-238, 1)}  ->  eps=1: x**2 - 10*x + 169
+   p=17 efg   power sums {1: Fraction(2, 1), 2: Fraction(-574, 1)}  ->  eps=1: x**2 - 2*x + 289
+   p=17 fgd   power sums {1: Fraction(-30, 1), 2: Fraction(322, 1)}  ->  eps=1: x**2 + 30*x + 289
+   p=17 egd   power sums {1: Fraction(-30, 1), 2: Fraction(322, 1)}  ->  eps=1: x**2 + 30*x + 289
+   p=17 efd   power sums {1: Fraction(-30, 1), 2: Fraction(322, 1)}  ->  eps=1: x**2 + 30*x + 289
+PASS rank-2 pieces: a char poly x^2 - s_1 x + eps p^2 matches s_1, s_2 for all p in {3,5,7,11,13,17}, and it equals x^2 - t_p x + chi_K(p) p^2 (det = +p^2 split, -p^2 inert)
+PASS X_oct: Frobenius char poly on T(X_oct) is (char poly of the Q(sqrt-2) CM piece)^3 at p = 3, 5, 11 (power sums s_1..s_4 resp. s_1..s_3 matched)
+== 3. transcendental Brauer group: odd part ==
+   efg  : informative P_chi(p): p=3: 12 = {2: 2, 3: 1}, p=11: 396 = {2: 2, 3: 2, 11: 1}, p=17: 544 = {2: 5, 17: 1}  ->  surviving odd l: []
+   fgd  : informative P_chi(p): p=5: 80 = {2: 4, 5: 1}, p=13: 208 = {2: 4, 13: 1}, p=17: 1088 = {2: 6, 17: 1}  ->  surviving odd l: []
+   egd  : informative P_chi(p): p=5: 80 = {2: 4, 5: 1}, p=13: 208 = {2: 4, 13: 1}, p=17: 1088 = {2: 6, 17: 1}  ->  surviving odd l: []
+   efd  : informative P_chi(p): p=5: 80 = {2: 4, 5: 1}, p=13: 208 = {2: 4, 13: 1}, p=17: 1088 = {2: 6, 17: 1}  ->  surviving odd l: []
+   efgd : informative P_chi(p): p=3: 13824 = {2: 9, 3: 3}, p=11: -11708062406656 = {2: 11, 7: 1, 11: 6, 461: 1, -1: 1}  ->  surviving odd l: []
+PASS no odd prime divides P_chi(p) for all good p != l: the odd part of Br(S~)/Br_1(S~) is trivial (for each odd l and each chi some p != l has no eigenvalue 1 on T_chi(1)/l)
+   discriminant group of Lambda: [8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2]  (length 14; rank T = 14)
+PASS Nikulin: length(A_Lambda) = 14 <= rank T = 14, compatible with Lambda primitive in the unimodular H^2(S~,Z) (rank 78); equality means the form on T is divisible by 2 (T subset 2 T^dual)
+ALL PASS

@@ -440,3 +440,74 @@ All `[COMPUTED (sympy/PARI, exact)]`, ALL PASS, about 15 min runtime.
 2. Transcendental Brauer group of S̃: H² of the transcendental lattice, of rank b₂ − 64. This needs b₂(S̃),
    which in turn needs the Hodge numbers of the complete intersection.
 3. The carried-over Lean targets: `QuarticS` by Fermat descent, `Q_D`, and the 3:4:5 descent loop.
+
+## Session 6 (2026-12-15): transcendental lattice and odd Brauer group; quasi-étale covers and Prym descent
+
+* **CLAUDE.md fixed.** S has exactly 48 A1 nodes, all over abc = 0. Work happens on S̃ (K² = 16, p_g = 7, q = 0,
+  ρ = 64, disc −2²⁸). Upstream's "Mandatory Lean 4 Policy" was merged from main.
+* **Lean this session (`lake build` OK, 18268 jobs; `check_axioms.lean` shows only propext, Classical.choice,
+  Quot.sound; 0 sorry/admit/axiom):**
+  - `Cuboid/Nodes.lean` `[PROVED & VERIFIED (LEAN)]`
+    - `singular_abc_eq_zero`: over a field of characteristic ≠ 2, every singular point of S has abc = 0.
+    - `node_typeI_singular`, `node_typeII_singular`.
+  - `Cuboid/Covers.lean` `[PROVED & VERIFIED (LEAN)]`
+    - `chi_OS` (χ = 8) and the Noether/Betti/signature numerics.
+    - `deck_orthogonality`: character orthogonality for (ℤ/2)ⁿ.
+    - The Kummer identities and the flip lifts on w² = d+e, which anticommute.
+    - `Yt_lift_f`, `Yt_kummer_half`, `prym_factor_over_Q`.
+    - The odd-Brauer arithmetic certificate `odd_brauer_certificate`.
+    - `brauer_odd_trivial`, conditional on the explicit hypothesis `BrauerOddHyp`.
+
+### Target 1 (`11_transcendental_brauer.py`, ALL PASS; `notes/transcendental_brauer.md`)
+* `[COMPUTED]` Invariants and rank split.
+  - χ = 8, c₂ = 80, b₂ = 78, h^{1,1} = 64, rank T = 14.
+  - The (ℤ/2)⁴ eigenspace split is T = T(K_d) ⊕ T(K_e) ⊕ T(K_f) ⊕ T(K_g) ⊕ T(X_oct), with ranks 2+2+2+2+6.
+  - The ranks are forced by H^{2,0} by character, since Ω has character efgd.
+* `[COMPUTED]` Frobenius traces for all 45 primes p < 200, from equivariant Lefschetz with exact Λ_χ traces:
+  - K_d: CM by ℚ(√−2), trace χ₋₄(p)·2(x²−2y²).
+  - K_e = K_f = K_g: CM by ℚ(i), a_p(η(4τ)⁶).
+  - X_oct: 3 × a_p(η(τ)²η(2τ)η(4τ)η(8τ)²), i.e. three copies of the ℚ(√−2) form. The characteristic polynomial
+    (CM)³ is confirmed at p = 3, 5, 11.
+  - Characters with |T| ≤ 2 are purely algebraic. rank Λ_χ table: {1:10, e,f,g:6, d:4, ef,eg,fg:4,
+    ed,fd,gd:2, efg:4, efd,egd,fgd:2, efgd:4}.
+* **Odd part of Br(S̃)/Br₁(S̃) is trivial.** The arithmetic certificate is `[PROVED & VERIFIED (LEAN)]`. The
+  Galois-cohomological step is the explicit hypothesis `BrauerOddHyp`.
+  - The values P_χ(p) at p ∈ {3, 5, 11, 13, 17} leave no odd ℓ.
+  - Bug fixed in the script: the first version let the prime p exclude ℓ = p.
+* **2-part: OPEN.** length A_Λ = 14 = rank T, so the form on T is divisible by 2. No explicit transcendental
+  quaternion algebra was found, so Target 1.4 (local invariant at 2) was not reached.
+
+### Target 2 (`12_quasietale_covers.py`; `notes/quasietale_covers.md`)
+* `[COMPUTED]` Galois structure of C = Cl(S̄)[2] (dim 10).
+  - τ fixes C, so every quasi-étale double cover is defined over ℚ(i).
+  - dim C^σ = dim C^G = 8.
+  - A := span of the ℚ-rational atom products = C^Γ (dim 5). It maps to 0 in Pic(Ū)[2] ≅ (ℤ/2)², and so
+    does C^G.
+  - Explicit ℚ-rational 16-node covers: w² = (f+c)(g+c), (f+c)(d+c), (g+c)(d+c), (d+e)(f+c), (e+a)(f+a).
+    The atom divisors were checked to equal H in Pic(S̃).
+* `[COMPUTED]` q(Ỹ).
+  - 16-node covers: q = 0.
+  - The 48-node cover: **q ≥ 4**.
+  - 27 thirty-two-node covers: **q ≥ 1**, because H − M is effective and χ(−M) = 0.
+  - Dead end/bug: a first h⁰ routine based on cubics (Z ∈ |M+2H|) violates Riemann–Roch on 61 weight-24
+    classes. It is discarded; only the j = 1 route (quadrics) is used.
+* `[COMPUTED]` C_t meets only the 8 nodes over (0:0:1), each transversally on S̃.
+  - The number r of branch nodes on C_t is distributed {0: 63, 4: 896, 8: 64}.
+  - The three covers w² = (x+c)(y+c) are étale on C_t. g(Y_t) = 9, and Y_t/ℙ¹ is (ℤ/2)⁴ over ℚ(i).
+  - The Prym splits into 4 elliptic curves. Via x = iu each is ℚ(i)-isomorphic to
+    E_±: y² = (1−u)(1∓tu)(1−s²u²) **over ℚ**.
+* `[COMPUTED]` **Face (161, 240, 289).**
+  - The content lemma in ℤ[i] gives 128 twist triples.
+  - For each δ, ellrank was run on E_±^{±δ}.
+  - **45 triples are eliminated**: rank 0 over ℚ(i), and E(ℚ(i)) consists only of the 4 root points.
+  - **83 survive**, with positive rank everywhere. **The face is NOT eliminated. Dead end for pure rank-0
+    descent**; the surviving ranks over ℚ(i) are mostly 1–4.
+
+### Next steps
+1. Elliptic Chabauty (x ∈ ℚ ⊂ ℚ(i)) on the surviving classes whose rank over ℚ(i) is 1, plus local
+   solvability of the twisted covers at 2, 3, 5, 7, 17 and 23. Together these could finish the face (161, 240, 289).
+2. The 2-primary transcendental Brauer group. This needs the discriminant form of T, i.e. the gluing of
+   Λ ⊕ T in the unimodular H².
+3. Albanese of the 48-node cover (q ≥ 4): identify the abelian variety, probably built from the CM elliptic
+   curves, and check whether its map gives a new descent.
+4. Repair the cubic h⁰ routine (Z ∈ |M + 2H|) to settle q for all 1023 classes.
