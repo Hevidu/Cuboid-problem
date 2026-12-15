@@ -1,0 +1,53 @@
+# Perfect Cuboid Research Workspace
+
+## Objective
+Investigate the **Perfect Cuboid Problem** (rational points on the smooth complete intersection of four quadrics in $\mathbb{P}^6$, or equivalently positive integers $a, b, c, e, f, g, d$ satisfying $a^2+b^2=e^2$, $a^2+c^2=f^2$, $b^2+c^2=g^2$, $a^2+b^2+c^2=d^2$).
+
+Do **not** summarize known literature or repeat standard obstructions (local/congruence failures, Brauer–Manin, Bombieri–Lang) unless directly required for a computation. Focus exclusively on **concrete, verifiable sub-problems**.
+
+---
+
+## Strict Verification Rules
+1. **No unverified algebra.** Never assert an algebraic identity, factorization, singularity condition, or genus calculation in prose alone. Write and execute a Python (`sympy`) or `SageMath` script in `scripts/` to verify it first.
+2. **Lean 4 is the source of truth for proofs.** Any theorem, equivalence, congruence obstruction, or algebraic reduction claimed as proved MUST be formalized in Lean 4 (`lean/`) and compiled cleanly with `lake build`.
+3. **Zero `sorry` policy.** Never mark a lemma `[PROVED & VERIFIED]` if the Lean file contains `sorry`, `admit`, or custom `axiom` declarations. If a proof is incomplete, label it `[IN PROGRESS - SORRY]` and log the exact remaining goal in `progress.md`.
+4. **Separate conjecture from proof.** Clearly label every statement as `[PROVED & VERIFIED (LEAN)]`, `[COMPUTED / EMPIRICAL (PYTHON)]`, or `[CONJECTURE]`.
+5. **Fail fast on dead ends.** If an approach reduces to a known obstruction (e.g., degenerate solutions $abc=0$ or rank $> 0$ elliptic quotients without Chabauty applicability), stop, log why it stalled, and pivot.
+
+---
+
+## Lean 4 Protocol
+- **Environment check:** At the start of the first session, check whether `lean/` is initialized as a Lake project with `Mathlib`. If not, initialize it (`lake +leanprover/lean4:stable new ...` or add `lakefile.toml` with `mathlib`) before writing proofs.
+- **Verification command:** Run `lake build` after every edit to `lean/`. Do not report a Lean proof as working until `lake build` exits with code `0` and zero warnings on `sorry`.
+- **Two-stage workflow:** Use Python/SymPy (`scripts/`) for fast symbolic exploration and counterexample hunting, then translate every surviving algebraic identity or structural lemma into Lean 4 (`lean/`).
+
+---
+
+## Repository Structure
+- `CLAUDE.md` — This instruction file.
+- `progress.md` — Running lab log of attempted directions, verified partial results, and dead ends. **Read this at the start of every session and update it before finishing.**
+- `scripts/` — Self-contained Python/SymPy/SageMath scripts (e.g., `01_jacobian_fixed_face.py`).
+- `lean/` — Lean 4 Lake project (`Mathlib`-backed) containing formalized definitions and proofs.
+- `notes/` — LaTeX or Markdown derivations backed by scripts and Lean files.
+
+---
+
+## Active Research Targets
+Work through these in order unless instructed otherwise:
+
+1. **Lean Foundation (Warm-up & Sanity Check):**
+   Define `PerfectCuboid` in `lean/Cuboid/Basic.lean` and formally prove the equivalence between primitive integer cuboids and rational points on $S(\mathbb{Q})$ with $1-x^2, 1-y^2, 1-z^2 \in (\mathbb{Q}^\times)^2$. Confirm `lake build` passes with zero `sorry`s.
+2. **Fixed-Face Smoothness (Jacobian Check):**
+   For a fixed rational ratio $t = b/a \in \mathbb{Q}_{>0}$, the remaining three quadrics define a curve $C_t \subset \mathbb{P}^4$. Compute the Jacobian matrix symbolically in SymPy, find all exact values of $t$ where $C_t$ is singular, and formalize the smoothness criterion for generic $t$ in Lean 4.
+3. **Elliptic & Genus-2 Quotients:**
+   For small Euler-brick face ratios (starting with $t = 117/44$), construct all obvious quotient maps from $C_t$ to genus-1 or genus-2 curves. Compute their analytic ranks in Python/SageMath; if any quotient has rank 0, enumerate its torsion subgroup and formalize the resulting non-existence proof in Lean 4.
+4. **Low-Degree Curves on the Surface:**
+   Formulate an ansatz for non-degenerate curves of degree $d \le 4$ on the perfect cuboid surface $S \subset \mathbb{P}^6$. Filter candidates over finite fields $\mathbb{F}_p$ before lifting to $\mathbb{Q}$.
+
+---
+
+## Session Workflow
+1. Read `progress.md` to avoid repeating failed approaches.
+2. State the exact sub-problem for the current turn.
+3. Run symbolic checks in `scripts/` first, then formalize verified results in `lean/` and run `lake build`.
+4. Append a concise entry to `progress.md` (date, goal, scripts/Lean files run, `lake build` status, result, next step).
