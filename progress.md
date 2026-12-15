@@ -256,3 +256,113 @@ descent has to work on this class.
 2. Tighten the 25 undetermined faces with `ellrank` at higher effort, or with 4-descent.
 3. Study the first hard face (161,240,289): all five quotients have rank ≥ 1. Look at the genus-5
    curve C_t directly (Chabauty needs rank J < 5; check the actual sum of ranks).
+
+---
+
+## 2026-12-15 — Session 4: K3 quotient, infinite Euler-brick families, root-number laws, high-rank probe
+
+Files: `scripts/06_k3_families.py`, `scripts/07_rootno_parity.py`, `scripts/08_high_rank_probe.py`
+(outputs in `scripts/output/`), `lean/Cuboid/Families.lean` (new), `scripts/check_axioms.lean`.
+`lake build`: success, 0 warnings, no `sorry`/`admit`/`axiom`. `check_axioms.lean`: all 35
+theorems use only standard axioms (`propext`, `Classical.choice`, `Quot.sound`; three of the
+pure identities use only `propext`, `Quot.sound`).
+
+### 1. The Euler-brick K3 `K` and the (dual) Saunderson families
+(`06_k3_families.py`, 22 checks, all pass)
+* `[COMPUTED (SYMPY)]` Facts about `ι : (a,b,c) ↦ (bc, ac, ab)`:
+  - It maps Euler bricks to Euler bricks: `(bc)² + (ac)² = (ce)²`, etc.
+  - `ι∘ι = abc·id`.
+  - It does **not** preserve `d² = a²+b²+c²`; the two diagonal curves below are different.
+* **Saunderson** `(u(4v²−w²), v(4u²−w²), 4uvw)` with `(u,v,w) = (m²−n², 2mn, m²+n²)`:
+  - `[PROVED & VERIFIED (LEAN)]` `Families.saunderson_euler`, and `saunderson_diag`:
+    `A²+B²+C² = (m²+n²)² · (X⁴ + 72X²Y² + 16Y⁴)` with `X = m²−n²`, `Y = mn`.
+  - `[COMPUTED]` The diagonal curve `C_S : y² = t⁸+68t⁶−122t⁴+68t²+1` has genus 3. The brick's
+    D4 symmetry (`t ↦ −t, 1/t, (t+1)/(t−1)`) splits `J(C_S) ~ E₁₆₀² × E₈₀`. `E₁₆₀` has rank 1;
+    `E₈₀` has **rank 0** (certified by the 2-descent bound) and torsion ℤ/4. In Weierstrass form
+    the quartic is `E_S : y² = x(x²+72x+16)` with `x = (X/Y)²`, and `E_S(ℚ) = {O, (0,0), (−4,±32)}`.
+* **Dual Saunderson** `ι(A,B,C) = (BC, AC, AB)`:
+  - `[PROVED & VERIFIED (LEAN)]` `dual_euler`, and `dual_diag`:
+    `diag² = (2mn(m²−n²))² · (U⁴+4V⁴)(17U⁴−16U²V²+4V⁴)` with `U = m²+n²`,
+    `V = m²+2mn−n²`. This is the product of the four quartics `Q₁Q₂Q₃Q₄`.
+  - `[COMPUTED]` The diagonal curve `C_D` has degree 16, so genus 7.
+    - Quotient by `⟨t↦−t, t↦1/t⟩`: `y² = g(z)`, an elliptic curve of conductor 136 and rank 1.
+      The other three pieces, each of genus 2, are `y² = (z²−4)g(z)`, `y² = (z±2)g(z)`.
+    - Frobenius char-polys: `H₃ : y² = (z−2)g(z)` splits over ℚ into two elliptic curves.
+      `H₁ ~ H₂` has an irreducible char-poly at `p = 7`, so it is not ℚ-split.
+    - Quotient by the second Klein group `⟨τ: t↦(t+1)/(t−1), t↦−1/t⟩` gives
+      **`Q_D : Y² = (v²+4)(17v²−16v+4)`**. Its Jacobian has conductor 80, **rank 0** and
+      `#E(ℚ) = 4`.
+    - `Q_D(ℚ) = {v=0 (Y=±4), v=1 (Y=±5)}`: four points, so these are all of them. They pull back
+      to `t ∈ {0, ±1, ∞}` (degenerate) and `t = ±i`.
+* `[PROVED & VERIFIED (LEAN)]`, conditional on explicit statements about the rank-0 quotients:
+  - `Families.saunderson_no_cuboid` / `saunderson_not_perfect`: given `QuarticS`
+    (`X⁴+72X²Y²+16Y⁴ = Z² ⇒ XY = 0`), every Saunderson brick with an integral space diagonal is
+    degenerate (`C = 0`). This also holds for any perfect cuboid proportional to one, with the
+    edges in any order. `quarticS_of_MW : MWS → QuarticS`, where `MWS` states
+    `E_S(ℚ)_aff ⊂ {x=0, x=−4}`.
+  - `Families.dual_no_cuboid` / `dual_not_perfect`: the same for the dual family, given
+    `QuarticD` (`Q_D(ℚ)` has `v ∈ {0,1}`).
+  - `[COMPUTED (PARI)]` `MWS` and `QuarticD` hold (rank 0 from the 2-descent upper bound, plus the
+    torsion and point counts above).
+  - **Conclusion `[COMPUTED (PARI) + PROVED (LEAN) reduction]`: neither Saunderson's family nor
+    the dual Saunderson family contains a perfect cuboid.** A brute-force check over
+    `0 < n < m < 120` agrees.
+* **Candidate unconditional theorem `[CONJECTURE → next step]`**: prove `QuarticS` in Lean by a
+  Fermat descent, as was done for `x⁴−y⁴=z²`.
+  - The 2-isogeny pair `E_S : x(x²+72x+16)` and `E_S' : x(x²−144x+5120)` both have rank 0. The
+    descent images are `α(E_S) = {±1}` and `α'(E_S') = {1,5}`, so each descent step keeps only
+    one nontrivial class, exactly as in the right-triangle proof.
+  - `X` even reduces to `X'⁴ + 18X'²Y² + Y⁴ = Z'²`, i.e. `(X'²+Y²)² + (4X'Y)² = Z'²`
+    (`E : x(x²+18x+1)`, conductor 80, rank 0). There, `X', Y` both odd is impossible, by parity
+    of the Pythagorean parametrisation.
+  - This is the most promising route to an **unconditional** "infinite family with no perfect
+    cuboid" theorem.
+* Not attempted: further rational or elliptic curves on `K` from its other elliptic fibrations;
+  only the D4-quotients of the two families were analysed.
+
+### 2. Root numbers across all 477 faces (`07_rootno_parity.py`)
+* `[COMPUTED (PARI)]` `ε(cfd)ε(cgd)ε(all) = +1` is **false** in general: it is +1 for 241 faces
+  and −1 for 236.
+* `[COMPUTED (PARI), exact on 477/477 faces]` The products obey two laws. Here `P_odd` is the odd
+  leg and `(2/·)` is the Kronecker symbol:
+  - **(L1)** `ε(cfd)ε(cgd)ε(all) = (2/P_odd) · ∏_{ℓ odd, ℓ | PQE(Q²−P²)} (−χ₋₄(ℓ))`.
+  - **(L2')** `ε(cfg)ε(fgd) = (2/P_odd) · ∏_{ℓ odd, ℓ | PQ(Q²−P²)} χ₋₄(ℓ)`.
+    Here `E_fgd ≅ E_cfg ⊗ χ₋₄` (`ellisisom`, 477/477), so `ε(cfg)ε(fgd) = −1` is not universal
+    either (245/477).
+* Local explanation. The per-curve `w_ℓ` table in the output agrees with every case below.
+  - `w_∞ = −1` for each curve.
+  - For `E_{A,B} : Y² = X(X+A²)(X+B²)` with `A²+C² = B²` and odd `ℓ`:
+    - `ℓ | AB`: the reduction is a node with tangent slopes `±B` or `±C`, so it is split and
+      `w_ℓ = −1`.
+    - `ℓ | C`: the node has slopes `±√(−A²)`, so `w_ℓ = −χ₋₄(ℓ)`.
+    - The same rule gives `E_cfg` (`w_ℓ = −1` at `ℓ | PQ`, `−χ₋₄(ℓ)` at `ℓ | Q²−P²`), and the
+      twist multiplies by `χ₋₄(ℓ)` for `E_fgd`.
+  - `E_all` has `w_ℓ = −1` at `ℓ | PQE` and `−χ₋₄(ℓ)` at `ℓ | Q²−P²`. This is empirical, from the
+    Jacobian model.
+  - At `ℓ = 2`, the product `w₂(cfd)w₂(cgd)w₂(all) = −(2/P_odd)` and `w₂(cfg)w₂(fgd) = (2/P_odd)`.
+    Both depend only on `P_odd mod 8`. This is empirical: Tate's algorithm at 2 was not done by
+    hand.
+  - (L1) is then `(−1)³ · (−(2/P_odd)) · ∏(−χ₋₄(ℓ))`.
+* Consequence (under the parity conjecture): `rank(cfd)+rank(cgd)+rank(all)` and
+  `rank(cfg)+rank(fgd)` have parities given by explicit congruences on `(p, q, e)`. There is no
+  universal parity obstruction.
+
+### 3. High-rank probe (`08_high_rank_probe.py`, |nᵢ| ≤ 5)
+* `[COMPUTED (PARI)]` All 46 hard faces have an exact `rank E_cfg` (`ellrank` lower = upper):
+  23 have rank 1, 21 rank 2 and 2 rank 3. The rank-3 faces are **(741,1540,1709)** and
+  **(1357,1476,2005)**. Saturated generators and heights are in the output.
+* Top 6 faces (two of rank 3, four of rank 2): every `Σ nᵢPᵢ + T` with `|nᵢ| ≤ 5`, `T` torsion
+  (10640 points for rank 3, 960 for rank 2).
+  - Euler bricks (`X = c²` with `X+P²`, `X+Q²` squares) arise only from even combinations
+    (`2E(ℚ)`), as the 2-descent predicts: 124 distinct bricks per rank-3 face, 24 per rank-2 face.
+  - **No perfect cuboid.** There are no near misses either: the squarefree kernel of `X+E²` has
+    `log₁₀` between 0.61 and 0.91 times the number of digits of its numerator.
+* Dead end: small Mordell–Weil combinations on high-rank faces show no structure toward a perfect
+  cuboid. This probe gives no evidence for a counterexample.
+
+### Next steps
+1. Prove `QuarticS` (and `x⁴+18x²y²+y⁴=z²`) unconditionally by a Fermat descent in Lean. That
+   would make `saunderson_no_cuboid` an unconditional theorem about an infinite family.
+2. Do the same for `Q_D` (conductor 80, `E(ℚ) ≅ (ℤ/2)²`) to make the dual family unconditional.
+3. Prove the local root-number laws (L1)/(L2') by hand at odd `ℓ` (Tate's algorithm) and at 2.
+4. Close the 3:4:5 descent loop (Session 3 next step 1).
