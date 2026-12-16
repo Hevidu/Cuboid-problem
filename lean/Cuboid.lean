@@ -6,3 +6,5 @@ public import Cuboid.RightTriangle
 public import Cuboid.FixedFace
 public import Cuboid.Descent
 public import Cuboid.Families
+public import Cuboid.Nodes
+public import Cuboid.Covers

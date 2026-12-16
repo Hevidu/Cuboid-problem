@@ -60,4 +60,5 @@ PASS the 48 E_x are independent in Lambda (rank 48)
    Cl(S_bar) = Lambda/<E_x> = Z^16 + torsion [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
    H^1(G, Cl(S_bar)) elementary divisors: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
    results: {'disc': -268435456, 'rkG': 46, 'H1': [], 'picU_tors': [2, 2], 'H1U': [2, 2, 2, 2, 2, 2, 2, 2, 2], 'ClS_tors': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'H1ClS': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}
+   wrote output/10_lattice_data.json
 ALL PASS

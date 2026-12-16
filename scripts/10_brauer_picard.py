@@ -624,4 +624,23 @@ h1E = H1([Ssig, Stau], IbE)
 results_out["H1ClS"] = h1E
 print(f"   H^1(G, Cl(S_bar)) elementary divisors: {h1E}")
 print("   results:", results_out)
+# ---------------------------------------------------------------- dump for scripts 11, 12
+import json, os
+dump = {
+    "vars": [str(v) for v in V],
+    "curves": [{"name": cv[0], "forms": [str(fm) for fm in cv[1]], "deg": cv[2], "genus": cv[3],
+                "family": cv[4]} for cv in curves],
+    "nodes": [[str(t) for t in x] for x in sing],
+    "gram": [[int(x) for x in row] for row in Gm],
+    "coordW": [[int(x) for x in row] for row in coordW_np],
+    "gramW": [[int(x) for x in row] for row in GLn],
+    "sigma": [[int(x) for x in row] for row in Ssig],
+    "tau": [[int(x) for x in row] for row in Stau],
+    "perm_sigma": [int(x) for x in perm["sigma"]],
+    "perm_tau": [int(x) for x in perm["tau"]],
+    "D_triv": [int(x) for x in Didx],
+}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "10_lattice_data.json"), "w") as fh:
+    json.dump(dump, fh)
+print("   wrote output/10_lattice_data.json")
 print("ALL PASS" if ok else "SOME FAILED")
