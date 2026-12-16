@@ -513,3 +513,79 @@ All `[COMPUTED (sympy/PARI, exact)]`, ALL PASS, about 15 min runtime.
 3. Albanese of the 48-node cover (q ≥ 4): identify the abelian variety, probably built from the CM elliptic
    curves, and check whether its map gives a new descent.
 4. Repair the cubic h⁰ routine (Z ∈ |M + 2H|) to settle q for all 1023 classes.
+
+## Session 7 (2026-12-16): irregular quasi-étale covers (Y₄₈, q = 1, 2) and the 2-primary Brauer group
+
+* **Lean this session (`lake build` OK, 18272 jobs, 0 warnings; `check_axioms.lean` has 81 entries, all
+  standard axioms (propext, Classical.choice, Quot.sound); 0 sorry/admit/axiom):**
+  - `Cuboid/IrregularCovers.lean` `[PROVED & VERIFIED (LEAN)]`
+    - Y₄₈: `y48_factor_identities`, `y48_gamma` (h·γh = −(a³b²c)²).
+    - Branch locus in the nodes: `node_of_e_b` … `node_of_g_d`, `eq_zero_of_sub_add`.
+    - Twist primes: `even_padicValInt_of_mul_eq_sq`, `twist_prime_dvd`.
+    - Pencils: `isotrivial_fibre` (the isotrivial equations of the ψ₁ pencil) and `pencil_double_fibres` (its
+      six double fibres as factor · cofactor = square).
+    - **`cuboid_iff_gaussian`**: a primitive cuboid exists ⇔ some t = x + iy ∈ ℚ(i) with x, y > 0, |t| < 1 has
+      N(t), N(1+t²) and N(1−t²) all rational squares. Also `stereo_identities`, `gaussCond_of_cuboid`,
+      `GaussCond.onSphere`.
+  - `Cuboid/Brauer2.lean` `[PROVED & VERIFIED (LEAN)]`
+    - CM trace identities.
+    - 2-adic laws mod 8: `kd_three_mod_eight`, `ke_five_mod_eight`, `kd_one_mod_eight`, `ke_one_mod_eight`.
+    - Certificates: `cert_p3`, `cert_p5`, `cert_p17`, `PT17_eq` (2³⁸·17⁷), `muT17_eq` (2¹¹·17²).
+    - `brauer_2part_bound` (|B| ∣ 2³⁸, exp ∣ 2¹¹), conditional on the explicit hypothesis `Brauer2Hyp`.
+    - `piece_bounds` (2², 2⁴, 2⁹).
+
+### Target 1 (`13_irregular_covers.py`, ALL PASS (27 checks), ~20 s; `notes/irregular_covers.md`)
+* `[COMPUTED]` **S ≃ (D × D)/(ℤ/2)³ over ℚ(i).**
+  - D : y₁² = x, y₂² = 1 + x², y₃² = 1 − x² is the octahedral genus-5 curve.
+  - The two rulings ψ₁ = (b−ic)/(d+a) and ψ₂ = (b−ic)/(d−a) of Q_d ≅ ℙ¹×ℙ¹ are isotrivial genus-5
+    fibrations (degree 8, F² = 0) with 6 double fibres over {0, ∞, ±1, ±i}.
+  - Checks: K² = 16, p_g = Σg_χ² = 7, q = 0; 192 points with stabiliser ℤ/2 give 48 nodes; e = 80; rank T =
+    3·2 + 8 = 14.
+  - This explains every CM factor of Session 6: ℚ(i) from E₁₇₂₈ and ℚ(√−2) from Jac(y² = x⁵ − x).
+* `[COMPUTED]` **Y₄₈.**
+  - Equation over ℚ: w² = (e−b)(e−d)(f−c)(f−d)(g−c)(g−d). The branch locus is exactly the 48 nodes (6 × 8).
+  - **q(Ỹ₄₈) = 4 exactly**, since the quadrics through the 48 nodes are just I_S(2) (rank 24).
+  - Y₄₈ is the pullback of H : y² = x⁵ − x along ψ₁ and ψ₂, with twist constant 2 ≡ i.
+  - Alb ~ E₈₀₀₀⁴ geometrically (CM ℤ[√−2]) and has maximal Albanese dimension.
+  - Jac(H) splits over ℚ(√2) but not over ℚ (the p = 11 L-polynomial is irreducible).
+  - Odd twist primes divide gcd(a,b)gcd(a,c)gcd(b,c)gcd(e,d)gcd(f,d)gcd(g,d). They are unbounded.
+* `[COMPUTED]` **The 27 irregular weight-32 classes.** They are the 4-subsets of the 6 double fibres of ψ₁, ψ₂,
+  giving 15 + 15 − 3. These equal the MILP-effective set exactly.
+  - **q = 2 (3 covers).** J is the complement of an antipodal pair. They are the ℚ-rational αβ, αγ, βγ, where
+    α = (e−b)(e−d) etc. They also arise from the 6 ℚ-rational ruling pencils (a±e)/(f±d), (b±e)/(g±d), (c±f)/(g±d)
+    (4 double fibres each). Albanese E₁₇₂₈ × E′. q = 2 is now exact.
+  - **q = 1 (24 covers).** J is an "edge" subset. They induce exactly the 2 fibrations ψ₁, ψ₂, which form 1 orbit
+    under the symmetries. Both are new (face pencils have F·H = 16).
+  - E_J has **j = 128** (no CM) and N(cond) = 2⁹ or 2¹⁰. 8 of the 12 are base changes of twists of
+    E₀ = y² = (x−1)(x²+1) (conductor 128, rank_ℚ 0, rank of the −1 twist 1). Analytic rank over ℚ(i) is 0 for
+    6 untwisted models and 1 for 6.
+* **Dead end for finiteness.** All irregular covers are branched at nodes, so the twists are unbounded (no
+  Chevalley–Weil). The covers give a cuboid ↔ ℚ(i)-point on some ℚ-twist of D (Gaussian form), not a finite
+  set of descents.
+
+### Target 2 (`14_brauer_2part.py`, ALL PASS, ~5 s; `notes/brauer_2part.md`)
+* `[COMPUTED]` A_Λ = (ℤ/8)⁴(ℤ/4)⁶(ℤ/2)⁴.
+  - Invariants: |A^G| = 2¹⁴ ([8,4,4,4,2⁵]), |A^Γ| = 2⁸, |A^{G×Γ}| = 2⁷.
+  - The deck group acts by integral isometries commuting with Galois.
+* `[COMPUTED]` (modulo Λ = Pic, from Stoll–Testa): T ⊂ 2T^∨, so T/2T ≅ A_Λ[2] Galois-equivariantly. Hence
+  **Br(S̃_ℚ̄)[2]^{G_ℚ} = Hom_G(A_Λ[2], 𝔽₂) ≅ (ℤ/2)¹⁰**, and B = (Br S̃_ℚ̄[2^∞])^{G_ℚ} has 2-rank exactly 10.
+* `[COMPUTED]` 2-adic Frobenius law for p < 200:
+  - p ≡ 3 (8): K_d v = 2, X_oct v = 9.
+  - p ≡ 5 (8): K_e v = 4.
+  - p ≡ 1 (8): v(K_d) ≥ 5, v(K_e) ≥ 6.
+  - Inert primes give no information.
+* Lattice-independent bounds:
+  - per piece: K_d ≤ 2², K_e, K_f, K_g ≤ 2⁴, X_oct ≤ 2⁹;
+  - **2¹⁰ ≤ |B| ≤ 2³⁸ (p = 17), exp B ∣ 2¹¹**.
+* `[CONJECTURE]` In the maximal-order CM-module model, each ℚ(i)-piece contributes order 4 or 8.
+* `[OPEN]` Whether any class of B lies in Br(S̃), which needs d₂ : B → H²(ℚ, Pic). No quaternion algebra was
+  built and the 2-adic evaluation was not reached.
+
+### Next steps
+1. Use the product-quotient model.
+   - Br(D × D) transcendental classes come from Hom(Jac D, Jac D). Make B explicit, compute d₂, and construct
+     2-torsion quaternion algebras.
+   - Jac D ~ E₁₇₂₈³ × E₈₀₀₀² geometrically.
+2. Fixed-face descent via D_q: on a fixed face the twist q is bounded.
+   - Combine with the Session 6 face (161, 240, 289): run elliptic Chabauty on E_q(ℚ(i)) with x = t.
+3. Decide the 60 + 400 undetermined irregularities (weight-32 and weight-24 classes).

@@ -8,3 +8,5 @@ public import Cuboid.Descent
 public import Cuboid.Families
 public import Cuboid.Nodes
 public import Cuboid.Covers
+public import Cuboid.IrregularCovers
+public import Cuboid.Brauer2

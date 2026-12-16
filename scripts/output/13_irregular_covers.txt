@@ -1,0 +1,104 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+== 1. setup ==
+PASS even-node code C: dim 10, weights {16: 87, 24: 848, 32: 87, 48: 1}
+== 2. Y_48: the cover branched at all 48 nodes ==
+   Y_48 :  w^2 = h48 = (e-b)(e-d)(f-c)(f-d)(g-c)(g-d)   (defined over Q)
+PASS difference-of-squares identities on S: (e-b)(e+b) = a^2, (e-d)(e+d) = -c^2, (f-c)(f+c) = a^2, (f-d)(f+d) = -b^2, (g-c)(g+c) = b^2, (g-d)(g+d) = -a^2
+PASS h48 * gamma(h48) = -(a^3 b^2 c)^2 on S, gamma = (e,f,g) -> (-e,-f,-g)
+   {e = b = 0} on S: 8 points, all nodes (types ['I'])
+   {e = d = 0} on S: 8 points, all nodes (types ['II'])
+   {f = c = 0} on S: 8 points, all nodes (types ['I'])
+   {f = d = 0} on S: 8 points, all nodes (types ['II'])
+   {g = c = 0} on S: 8 points, all nodes (types ['I'])
+   {g = d = 0} on S: 8 points, all nodes (types ['II'])
+PASS for each of the 6 pairs, {x = y = 0} on S consists of 8 nodes (48 in total, each node once): the branch locus of Y_48 lies in the nodes
+PASS class of h48 in Cl(S_bar)[2] is the all-ones vector (branched at all 48 nodes)
+PASS quadrics through all 48 nodes = I_S(2) (rank of evaluation matrix 24 = 28 - 4)
+   => h^0(S~, 2H - sum E) = 0 => h^0(H - M) = 0, M = sum E / 2; chi(-M) = 8 - 48/4 = -4;
+      q(Y~_48) = h^0(H - M) - chi(-M) = 4  (exact)
+PASS Y_48 = pullback of H : y^2 = x(x^4 - 1) along psi1 and along psi2 (6 double fibres: class all-ones)
+PASS twist constant: h48 = 2 * u v (u^4 - v^4) mod squares (u/v = psi1 or psi2; 18 primes p = 1 mod 4, 1080 points); 2 = -i(1+i)^2, so over Q(i): Y_48 = pullback of i y^2 = x^5 - x
+PASS Jac(H), H: y^2 = x^5 - x: L-polynomials for 3 <= p < 200 are (x^2 -+ a_p x + p)^2 (p = 1 mod 8), x^4 - (2p - a_p^2)x^2 + p^2 (p = 3 mod 8), (x^2 +- p)^2 (p = 5, 7 mod 8), a_p = a_p(y^2 = x^3+4x^2+2x), j = 8000: Jac(H) ~ E^2 geometrically, E with CM by Z[sqrt-2]
+PASS Jac(H) splits over Q(sqrt2): m(x) = (1-x)/(1+x) is an involution with m^5 - m = 8 (x^5 - x)/(x+1)^6 (lift y -> 2 sqrt2 y/(x+1)^3); over Q it is not isogenous to a product of elliptic curves (L-polynomial at p = 11 is irreducible over Q: x^4 + 14x^2 + 121)
+   => Alb(Y~_48) ~ Jac(H_1) x Jac(H_2) ~ E_{CM sqrt-2}^4 (geometrically).  Albanese image: Y~_48 -> H_1 x H_2 is
+      generically finite (S -> Q_d = P^1 x P^1 has degree 8), so the Albanese image is a surface
+      (maximal Albanese dimension 2; omega_i ^ omega_j != 0 for omega_i from H_1, omega_j from H_2).
+PASS (psi1, psi2) : Q_d -> P^1 x P^1 is birational: the inverse (s, r) -> (a:b:c:d) lands on Q_d and recovers (s, r)
+PASS twist primes: on (x - y)(x + y) = z^2, an odd p with v_p(x - y) odd divides x and y (tested on 2 x 6 x 870 scaled Pythagorean triples)
+   => for a primitive cuboid the odd part of the twist delta = sqf(h48) divides
+      gcd(a,b) gcd(a,c) gcd(b,c) gcd(e,d) gcd(f,d) gcd(g,d)  (pairs (e,b),(f,c),(g,c),(e,d),(f,d),(g,d)):
+      p | delta only if the point reduces mod p into {x_j = y_j = 0}, i.e. onto a node.  delta is NOT
+      bounded uniformly (unlike Chevalley-Weil for etale covers): the branch points are the nodes.
+== 3. the pencils psi1, psi2 on Q_d: isotrivial, 6 double fibres; S ~ (D x D)/(Z/2)^3 ==
+PASS isotrivial fibre equations on S: UY = VX, 4e^2X^2 = (X^2+U^2)(X^2+Y^2), 4f^2X^2 = (X^2-U^2)(X^2-Y^2), g^2 = UY  (X = d+a, Y = b+ic, U = b-ic, V = d-a)
+   => on the fibre psi1 = s (U = sX):  4e^2 = (1+s^2)(X^2+Y^2), 4f^2 = (1-s^2)(X^2-Y^2), g^2 = sXY:
+      the (Z/2)^3-cover of P^1_(X:Y) branched at {+-i}, {+-1}, {0, oo} -- the same 6 points for every s.
+      Every smooth fibre is the twist by (1+s^2, 1-s^2, s) of D: y1^2 = x, y2^2 = 1+x^2, y3^2 = 1-x^2,
+      and S ~ (D x D')/(Z/2)^3 with D' : s1^2 = s, s2^2 = 1+s^2, s3^2 = 1-s^2 (= D).
+PASS double-fibre certificates: U * Y = g^2, X * V = g^2, (X - U)(X + U)(X^2 - Y^2) = 4 f^2 X^2, (X - iU)(X + iU)(X^2 + Y^2) = 4 e^2 X^2 on S
+   psi1 =   0: div = [('C:g=0,b=1ic,d=1a', 2), ('C:g=0,b=1ic,d=-1a', 2)]  odd nodes 8
+   psi1 =  oo: div = [('C:g=0,b=1ic,d=-1a', 2), ('C:g=0,b=-1ic,d=-1a', 2)]  odd nodes 8
+   psi1 =   1: div = [('C:g=0,b=1ic,d=-1a', 2), ('C:f=0,a=-1ic,d=1b', 2)]  odd nodes 16
+   psi1 =  -1: div = [('C:f=0,a=1ic,d=-1b', 2), ('C:g=0,b=1ic,d=-1a', 2)]  odd nodes 16
+   psi1 =   I: div = [('C:g=0,b=1ic,d=-1a', 2), ('C:e=0,a=-1ib,d=-1c', 2)]  odd nodes 16
+   psi1 =  -I: div = [('C:e=0,a=1ib,d=1c', 2), ('C:g=0,b=1ic,d=-1a', 2)]  odd nodes 16
+   psi2 =   0: div = [('C:g=0,b=1ic,d=1a', 2), ('C:g=0,b=1ic,d=-1a', 2)]  odd nodes 8
+   psi2 =  oo: div = [('C:g=0,b=1ic,d=1a', 2), ('C:g=0,b=-1ic,d=1a', 2)]  odd nodes 8
+   psi2 =   1: div = [('C:f=0,a=1ic,d=1b', 2), ('C:g=0,b=1ic,d=1a', 2)]  odd nodes 16
+   psi2 =  -1: div = [('C:g=0,b=1ic,d=1a', 2), ('C:f=0,a=-1ic,d=-1b', 2)]  odd nodes 16
+   psi2 =   I: div = [('C:g=0,b=1ic,d=1a', 2), ('C:e=0,a=1ib,d=-1c', 2)]  odd nodes 16
+   psi2 =  -I: div = [('C:g=0,b=1ic,d=1a', 2), ('C:e=0,a=-1ib,d=1c', 2)]  odd nodes 16
+PASS all 12 special members u - lambda v (lambda in {0, oo, +-1, +-i}) have even curve multiplicities: 6 double fibres for each of psi1, psi2
+PASS fibre class F = 2 C~ + sum_(8 nodes on C) E: F^2 = 0, F.H = F.K = 8, p_a(F) = 1 + (F^2 + FK)/2 = 5
+PASS (D x D)/(Z/2)^3: g(D) = 5 (character genera [0, 0, 0, 1, 1, 1, 2]), p_g = sum g_chi^2 = 7, q = 0, K^2 = 16, 192 points with stabiliser Z/2 -> 48 nodes, e(S~) = 80, chi = (K^2 + e)/12 = 8
+   transcendental lattice from the product: chi = ef, eg, fg (Jac = E_1728 with CM by Z[i]) give 3 x rank 2,
+   chi = efg (Jac(H) ~ E_8000^2, CM by Z[sqrt-2]) gives rank 8: rank T = 14, matching K_e, K_f, K_g (CM Q(i))
+   and K_d + X_oct (CM Q(sqrt-2), rank 2 + 6) of Session 6.
+PASS rank T = 3 * 2 + (16 - 8) = 14 and rho = 78 - 14 = 64
+== 4. the 27 irregular weight-32 classes ==
+PASS 4-subsets of double fibres give 27 distinct classes, all of weight 32, and they are exactly the 27 weight-32 classes with H - M effective
+PASS the 3 classes coming from both pencils are J = complement of an antipodal pair {0,oo}, {+-1}, {+-i} (the q = 2 covers); the other 24 are 'edge' subsets (complement = an edge of the octahedron), 12 per pencil
+   q = 1 covers (24):  w^2 = c * prod_{lambda in J} (u - lambda v),  J = 4 of {0,oo,+-1,+-i} with complement an
+   edge; q = 2 covers (3): J = complement of an antipodal pair.  (q values from Session 6: h^0(H - M).)
+   The Albanese fibration of a q = 1 cover Y~_J is unique; the deck involution acts by -1 on E_J (q(S~) = 0),
+   so the induced fibration S~ -> E_J/(+-1) = P^1 is psi1 or psi2.  All 24 q = 1 covers induce exactly the
+   two fibrations psi1, psi2 (fibres: genus 5, degree 8, isotrivial).
+PASS the 3 q = 2 classes are the Q-rational atom products alpha*beta, alpha*gamma, beta*gamma (alpha = (e-b)(e-d), beta = (f-c)(f-d), gamma = (g-c)(g-d)); Y_48 = alpha*beta*gamma
+== 5. Albanese curves E_J : y^2 = prod_{lambda in J} (x - lambda) over Q(i) (untwisted model) ==
+   J = ('0', 'oo', '1', '-1'): q=2  j = 1728  N(cond) = 64  base change of a curve over Q: None  analytic rank over Q(i): 0  torsion [4, 2]
+   J = ('0', 'oo', '1', 't'): q=1  j = 128  N(cond) = 512  base change of a curve over Q: False  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('0', 'oo', '1', '-t'): q=1  j = 128  N(cond) = 512  base change of a curve over Q: False  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('0', 'oo', '-1', 't'): q=1  j = 128  N(cond) = 512  base change of a curve over Q: False  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('0', 'oo', '-1', '-t'): q=1  j = 128  N(cond) = 512  base change of a curve over Q: False  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('0', 'oo', 't', '-t'): q=2  j = 1728  N(cond) = 256  base change of a curve over Q: None  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('0', '1', '-1', 't'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('0', '1', '-1', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('0', '1', 't', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('0', '-1', 't', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('oo', '1', '-1', 't'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('oo', '1', '-1', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 0  torsion [2, 2]
+   J = ('oo', '1', 't', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('oo', '-1', 't', '-t'): q=1  j = 128  N(cond) = 1024  base change of a curve over Q: True  analytic rank over Q(i): 1  torsion [2, 2]
+   J = ('1', '-1', 't', '-t'): q=2  j = 1728  N(cond) = 64  base change of a curve over Q: None  analytic rank over Q(i): 0  torsion [4, 2]
+PASS all 12 edge curves E_J have j = 128 (not a CM j-invariant: no CM), the 3 square curves j = 1728
+PASS E_0: y^2 = x^3 - x^2 + x - 1 = (x-1)(x^2+1) (j = 128, conductor 128): rank E_0(Q) = 0, rank E_0^(-1)(Q) = 1, so rank E_0(Q(i)) = 1
+   Note: a class v in Cl(S_bar)[2] fixes Y -> S only up to a twist by Q(i)^x/squares, so E_J is defined up to
+   quadratic twist; the analytic ranks above are for the untwisted models.  For a rational point the relevant
+   twist is the value of the cover's equation at the point (unbounded, see section 2).
+== 6. rational ruling pencils, symmetry orbits, comparison with the face pencils C_t ==
+   rational pencil (a + e)/(d + f): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['1', '-1', 'I', '-I']
+   rational pencil (a + e)/(-d + f): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['1', '-1', 'I', '-I']
+   rational pencil (b + e)/(d + g): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['0', 'oo', 'I', '-I']
+   rational pencil (b + e)/(-d + g): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['0', 'oo', 'I', '-I']
+   rational pencil (c + f)/(d + g): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['0', 'oo', '1', '-1']
+   rational pencil (c + f)/(-d + g): 4 double fibres over {0, oo, 1, -1}; class = psi-subset J = ['0', 'oo', '1', '-1']
+PASS the 6 Q-rational ruling pencils of the quadrics x^2 + d^2 = y^2 + z^2 ((a,e,f), (b,e,g), (c,f,g)) have 4 double fibres each, and their 4-fibre classes are the 3 q = 2 classes
+PASS symmetries: a -> -a maps psi1 to psi2; complex conjugation composed with c -> -c fixes psi1 (the two Q_d pencils form ONE orbit under S_3 x (Z/2)^4 x Gal)
+PASS face pencil b = t a: fibre = a hyperplane section (degree 16, F.H = 16), so psi1, psi2 (F.H = 8) and the rational ruling pencils (degree-8 moving fibres) are NEW fibrations, not the coordinate pencils C_t
+== 7. Gaussian form of the cuboid condition ==
+PASS stereographic chart (a,b,c,d) = ((1-x^2-y^2)/2, x, y, (1+x^2+y^2)/2), t = x + iy: a^2+b^2+c^2 = d^2, 4(a^2+b^2) = N(1+t^2), 4(a^2+c^2) = N(1-t^2), b^2+c^2 = N(t)
+   => perfect cuboid <=> t = (b + ic)/(d + a) in Q(i) with N(t), N(1+t^2), N(1-t^2) all in (Q^x)^2
+      <=> t, 1+t^2, 1-t^2 in Q^x * Q(i)^x2 (Hilbert 90): t is a Q(i)-point on a Q-rational twist of D,
+      t - t^5 is a Q(i)-point on a Q-twist  q y^2 = x - x^5  of H (Y_48), and t(1 - t^2) on a Q-twist
+      q y^2 = x^3 - x (a congruent-number curve over Q(i)).  [Lean: IrregularCovers.cuboid_iff_gaussian]
+ALL PASS
